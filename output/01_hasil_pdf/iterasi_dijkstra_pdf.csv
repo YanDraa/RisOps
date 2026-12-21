@@ -1,0 +1,8 @@
+Iterasi,Simpul_Aktif,Jarak_Aktif_km,Himpunan_Terunjungi,Jarak_A_km,Jarak_B_km,Jarak_C_km,Jarak_D_km,Jarak_E_km,Jarak_F_km,Predecessor_Semua_Simpul
+0,-,-,{},0,∞,∞,∞,∞,∞,"A:-, B:-, C:-, D:-, E:-, F:-"
+1,A,0,{A},0,4,2,∞,∞,∞,"A:-, B:A, C:A, D:-, E:-, F:-"
+2,C,2,"{A, C}",0,3,2,10,12,∞,"A:-, B:C, C:A, D:C, E:C, F:-"
+3,B,3,"{A, C, B}",0,3,2,8,10,∞,"A:-, B:C, C:A, D:B, E:B, F:-"
+4,D,8,"{A, C, B, D}",0,3,2,8,10,14,"A:-, B:C, C:A, D:B, E:B, F:D"
+5,E,10,"{A, C, B, D, E}",0,3,2,8,10,13,"A:-, B:C, C:A, D:B, E:B, F:E"
+6,F,13,"{A, C, B, D, E, F}",0,3,2,8,10,13,"A:-, B:C, C:A, D:B, E:B, F:E"

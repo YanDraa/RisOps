@@ -1,0 +1,5 @@
+Kategori_Rute,Urutan_Jalur,Jumlah_Segmen,Total_Jarak_km,Selisih_Terhadap_Optimal_km,Dasar_Pemilihan_Dan_Catatan
+Rute Optimal (Dijkstra),A -> C -> B -> E -> F,4,13,0,Jarak tempuh paling minimum yang dihasilkan algoritma Dijkstra.
+Rute Alternatif 1 (Jarak Sama),A -> C -> B -> D -> E -> F,5,13,0,"Total jarak sama (13 km), namun melewati 5 segmen (tambahan titik transit D)."
+Rute Alternatif 2 (Lebih Sedikit Transit),A -> B -> E -> F,3,14,1,"Hanya 3 segmen tanpa melalui simpul C, berguna jika koridor C padat (+1 km)."
+Rute Alternatif 3 (Koridor Utara D),A -> B -> D -> F,3,15,2,"Hanya 3 segmen tanpa melalui C maupun E, cadangan jika ruas E-F terganggu (+2 km)."
