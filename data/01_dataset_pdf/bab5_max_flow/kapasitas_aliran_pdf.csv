@@ -1,0 +1,10 @@
+asal,tujuan,kapasitas_unit_per_hari,sifat_jalur
+S,A,10,berarah
+S,B,8,berarah
+A,B,5,berarah
+A,C,7,berarah
+B,C,3,berarah
+B,D,9,berarah
+C,D,4,berarah
+C,T,8,berarah
+D,T,12,berarah

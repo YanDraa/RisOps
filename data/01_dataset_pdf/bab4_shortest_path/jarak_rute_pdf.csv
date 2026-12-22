@@ -1,0 +1,11 @@
+asal,tujuan,jarak_km,sifat_jalur
+A,B,4,dua_arah
+A,C,2,dua_arah
+B,C,1,dua_arah
+B,D,5,dua_arah
+B,E,7,dua_arah
+C,D,8,dua_arah
+C,E,10,dua_arah
+D,E,2,dua_arah
+D,F,6,dua_arah
+E,F,3,dua_arah

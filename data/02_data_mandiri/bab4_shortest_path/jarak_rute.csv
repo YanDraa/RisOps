@@ -1806,7 +1806,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 1729426447,6330135752,Tanpa Nama,residential,False,0.047673
 1729426461,3257395567,Jalan Mayor Oking,tertiary,False,0.013824
 1729426461,3257395569,Jalan Insinyur Haji Juanda,primary,True,0.101026
-1729426461,6317501021,"Jalan KH. Agus Salim, Proyek Bekasi",tertiary,False,0.110495
+1729426461,6317501021,"Proyek Bekasi, Jalan KH. Agus Salim",tertiary,False,0.110495
 1729426464,1729426447,Tanpa Nama,residential,False,0.038852
 1729426464,1729426467,Tanpa Nama,residential,False,0.032909
 1729426464,5463509297,Tanpa Nama,residential,False,0.050626
@@ -2248,7 +2248,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352636355,3352636349,Jalan Krakatau III,residential,False,0.10764
 3352636355,3257167047,Tanpa Nama,residential,False,0.024329
 3352636356,3352637795,Jalan Berlian IV,residential,False,0.08088
-3352636356,3352637795,"Jalan Berlian III, Jalan Berlian, Jalan Berlian IV",residential,False,0.137416
+3352636356,3352637795,"Jalan Berlian, Jalan Berlian IV, Jalan Berlian III",residential,False,0.137416
 3352636356,3352636360,Jalan Berlian IV,residential,False,0.031103
 3352636357,3352636365,Jalan Bima Raya,residential,False,0.014583
 3352636357,3352636349,Jalan Bima Raya,residential,False,0.016924
@@ -2265,7 +2265,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352636365,3257167051,Jalan Bima Raya,residential,False,0.024065
 3352636365,3352636357,Jalan Bima Raya,residential,False,0.014583
 3352636365,3352636368,Jalan Krakatau II,residential,False,0.040082
-3352636367,3352637798,"Jalan Gang Kerinci III, Jalan Merapi I",residential,False,0.172151
+3352636367,3352637798,"Jalan Merapi I, Jalan Gang Kerinci III",residential,False,0.172151
 3352636367,3352636378,Jalan Krakatau III,residential,False,0.020163
 3352636367,3352636354,Jalan Krakatau III,residential,False,0.078362
 3352636368,3352636371,Jalan Krakatau II,residential,False,0.066563
@@ -2322,7 +2322,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352637794,3352637807,Jalan Krakatau,residential,False,0.024898
 3352637794,3352636383,Jalan Krakatau III,residential,False,0.013559
 3352637795,3352636356,Jalan Berlian IV,residential,False,0.08088
-3352637795,3352636356,"Jalan Berlian III, Jalan Berlian, Jalan Berlian IV",residential,False,0.137416
+3352637795,3352636356,"Jalan Berlian, Jalan Berlian IV, Jalan Berlian III",residential,False,0.137416
 3352637795,3352637801,Jalan Berlian,residential,False,0.031138
 3352637795,3352637837,Jalan Berlian II,residential,False,0.097695
 3352637797,3257167051,Jalan Bima Raya,residential,False,0.036601
@@ -2330,7 +2330,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352637797,3352636392,Jalan Indra Giri Raya,residential,False,0.037347
 3352637798,3352636383,Jalan Gang Kerinci II,residential,False,0.136251
 3352637798,3352637814,Jalan Merapi I,residential,False,0.031428
-3352637798,3352636367,"Jalan Gang Kerinci III, Jalan Merapi I",residential,False,0.172151
+3352637798,3352636367,"Jalan Merapi I, Jalan Gang Kerinci III",residential,False,0.172151
 3352637799,3352637797,Jalan Bima Raya,residential,False,0.006428
 3352637799,3352637843,Jalan Bima Raya,residential,False,0.097695
 3352637799,3352637803,Jalan Krakatau,residential,False,0.039438
@@ -2397,7 +2397,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352637826,3352637815,Jalan Merbabu Raya,residential,False,0.037859
 3352637828,3352637875,Jalan Mutiara X,residential,False,0.087461
 3352637828,3352637832,Jalan Intan VI,residential,False,0.03431
-3352637828,3352637869,"Jalan Intan VI, Jalan Mutiara IX",residential,False,0.120398
+3352637828,3352637869,"Jalan Mutiara IX, Jalan Intan VI",residential,False,0.120398
 3352637829,3352637847,Jalan Intan Raya,residential,False,0.042075
 3352637829,3352637808,Jalan Intan Raya,residential,False,0.05783
 3352637829,3352637833,Tanpa Nama,residential,False,0.036858
@@ -2745,7 +2745,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352637982,3352637975,Tanpa Nama,residential,False,0.037772
 3352637982,3352638029,Jalan Palem II,residential,False,0.076739
 3352637985,3352637986,Jalan Bengawan Solo IX,residential,False,0.035776
-3352637985,3352637960,"Jalan Bengawan Solo IX, Jalan Bengawan Solo I",residential,False,0.045315
+3352637985,3352637960,"Jalan Bengawan Solo I, Jalan Bengawan Solo IX",residential,False,0.045315
 3352637985,6689976312,Jalan Kapuas,residential,False,0.090482
 3352637986,3352637962,Jalan Bengawan Solo Raya,residential,False,0.029749
 3352637986,3352637985,Jalan Bengawan Solo IX,residential,False,0.035776
@@ -2886,8 +2886,8 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352638293,3352638323,Tanpa Nama,residential,False,0.053109
 3352638296,3352638088,Jalan Perumahan Harapan Jaya,residential,False,0.035691
 3352638296,3352638301,Jalan Perumahan Harapan Jaya,residential,False,0.043051
-3352638296,3352638334,"Jalan Ramin IV, Jalan Boni III",residential,False,0.124973
-3352638297,6537696743,"Jalan Gang Kinibalu IV, Jalan Sili Raya",residential,False,0.047388
+3352638296,3352638334,"Jalan Boni III, Jalan Ramin IV",residential,False,0.124973
+3352638297,6537696743,"Jalan Sili Raya, Jalan Gang Kinibalu IV",residential,False,0.047388
 3352638297,3352638068,Jalan Sili Raya,residential,False,0.05393
 3352638297,3352638332,Jalan Kinibalu III,residential,False,0.070309
 3352638299,3352638304,Jalan Gunung Kinibalu Raya,residential,False,0.034557
@@ -3087,7 +3087,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352638495,3352638377,Jalan Gang Tonasa,residential,False,0.084813
 3352638496,3352638520,Jalan Rasamala II,residential,False,0.10683
 3352638496,3352638378,Jalan Ramin II,residential,False,0.035689
-3352638496,3352638541,"Jalan Ramin II, Jalan Rasamala III",residential,False,0.142666
+3352638496,3352638541,"Jalan Rasamala III, Jalan Ramin II",residential,False,0.142666
 3352638497,3352638517,Tanpa Nama,residential,False,0.033088
 3352638499,3352638504,Jalan Gang Krakatau Raya,residential,False,0.033709
 3352638499,3352638568,Jalan Gang Krakatau III,residential,False,0.108081
@@ -3173,7 +3173,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352638538,3352638580,Tanpa Nama,living_street,False,0.065892
 3352638541,3352638520,Jalan Kamper I,residential,False,0.033646
 3352638541,3352638565,Jalan Kamper I,residential,False,0.057411
-3352638541,3352638496,"Jalan Ramin II, Jalan Rasamala III",residential,False,0.142666
+3352638541,3352638496,"Jalan Rasamala III, Jalan Ramin II",residential,False,0.142666
 3352638545,3352638517,Tanpa Nama,residential,False,0.040799
 3352638545,3352638548,Tanpa Nama,residential,False,0.00633
 3352638545,3352638549,Tanpa Nama,residential,False,0.04854
@@ -3288,7 +3288,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3352638797,3352638800,Tanpa Nama,residential,False,0.094021
 3352638799,3352638591,Jalan Tityan Raya,residential,False,0.110563
 3352638799,3352638858,Jalan Tytyan Indah Utama X,residential,False,0.112947
-3352638799,3352638830,"Jalan Tityan Raya, Jalan Tytyan Indah Raya",residential,False,0.148689
+3352638799,3352638830,"Jalan Tytyan Indah Raya, Jalan Tityan Raya",residential,False,0.148689
 3352638800,3352638797,Tanpa Nama,residential,False,0.094021
 3352638801,3352638806,Jalan Tytyan Indah Utama IX/1,residential,False,0.088388
 3352638803,3352638807,Jalan Tityan Dalam II,residential,False,0.060502
@@ -3788,7 +3788,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3353020585,3353020702,Jalan Jati Murni,residential,False,0.077706
 3353020587,3353020703,Jalan Jati Murni,residential,False,0.049588
 3353020587,3353020585,Jalan Jati Murni,residential,False,0.028466
-3353020587,3353020712,"Jalan Jati Murni V, Jalan Jati Murni I",residential,False,0.062538
+3353020587,3353020712,"Jalan Jati Murni I, Jalan Jati Murni V",residential,False,0.062538
 3353020590,6690049172,Jalan Sawi,residential,False,0.069093
 3353020590,3353020746,Jalan Labu,residential,False,0.137171
 3353020590,3353020695,Jalan Selada,residential,False,0.024225
@@ -3818,7 +3818,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3353020707,3353020697,Jalan Jati Indah,residential,False,0.021053
 3353020707,5507722750,Tanpa Nama,residential,False,0.04887
 3353020712,3353020714,Tanpa Nama,residential,True,0.015146
-3353020712,3353020587,"Jalan Jati Murni V, Jalan Jati Murni I",residential,False,0.062538
+3353020712,3353020587,"Jalan Jati Murni I, Jalan Jati Murni V",residential,False,0.062538
 3353020714,3353020707,Jalan Jati Indah,residential,False,0.033319
 3353020714,3353020728,Tanpa Nama,residential,True,0.015143
 3353020718,3353020726,Jalan Tomat I,residential,False,0.022822
@@ -3847,9 +3847,9 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3353020737,3352636329,Jalan Tomat I,residential,False,0.038801
 3353020742,3353020730,Jalan Jati Arum,residential,False,0.028626
 3353020742,6317780797,Jalan Jati Wangi,residential,False,0.08229
-3353020742,3353020743,"Jalan Jati Harum, Jalan Jati Elok",residential,False,0.105007
+3353020742,3353020743,"Jalan Jati Elok, Jalan Jati Harum",residential,False,0.105007
 3353020743,3353020730,Jalan Jati Wangi,residential,False,0.078366
-3353020743,3353020742,"Jalan Jati Harum, Jalan Jati Elok",residential,False,0.105007
+3353020743,3353020742,"Jalan Jati Elok, Jalan Jati Harum",residential,False,0.105007
 3353020743,3353020728,Jalan Jati Elok,residential,False,0.034739
 3353020744,3353020776,Tanpa Nama,residential,False,0.080709
 3353020744,3353020768,Tanpa Nama,residential,False,0.110072
@@ -3861,8 +3861,8 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3353020749,3353020780,Tanpa Nama,residential,False,0.070323
 3353020749,3353020744,Tanpa Nama,residential,False,0.038006
 3353020751,3353020755,Jalan Melur,residential,False,0.044349
-3353020751,3257167037,"Jalan Mawar, Jalan Anggrek Raya",residential,True,0.177681
-3353020751,3353020759,"Jalan Melur, Jalan Tanjung Al Barkah",residential,False,0.113924
+3353020751,3257167037,"Jalan Anggrek Raya, Jalan Mawar",residential,True,0.177681
+3353020751,3353020759,"Jalan Tanjung Al Barkah, Jalan Melur",residential,False,0.113924
 3353020752,3353020783,Tanpa Nama,residential,False,0.068257
 3353020752,3353020749,Tanpa Nama,residential,False,0.024883
 3353020752,3353020754,Tanpa Nama,residential,False,0.026151
@@ -3883,7 +3883,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3353020758,3353020813,Tanpa Nama,residential,False,0.080238
 3353020758,3353020816,Tanpa Nama,residential,False,0.089813
 3353020759,3353020777,Jalan Tanjung Al Barkah,residential,False,0.037399
-3353020759,3353020751,"Jalan Melur, Jalan Tanjung Al Barkah",residential,False,0.113924
+3353020759,3353020751,"Jalan Tanjung Al Barkah, Jalan Melur",residential,False,0.113924
 3353020759,3353020769,Jalan Anggrek I,residential,False,0.076504
 3353020762,3353020768,Tanpa Nama,residential,True,0.028846
 3353020762,3353020766,Jalan Albahar,residential,False,0.006607
@@ -4147,7 +4147,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3357392535,3357392530,Tanpa Nama,residential,False,0.02851
 3357392536,6507430317,Jalan Gondo Sari Utara,residential,False,0.014145
 3357392536,3357392533,Jalan Gondo Sari Utara,residential,False,0.027103
-3357392536,3357392574,"Jalan Gondo Sari IV, Jalan Gondo Sari Selatan",residential,False,0.144828
+3357392536,3357392574,"Jalan Gondo Sari Selatan, Jalan Gondo Sari IV",residential,False,0.144828
 3357392537,3357392545,Tanpa Nama,residential,False,0.030631
 3357392537,3357392534,Tanpa Nama,residential,False,0.022506
 3357392537,3357392558,Tanpa Nama,residential,False,0.057683
@@ -4209,7 +4209,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3357392561,3357392545,Tanpa Nama,residential,False,0.106317
 3357392563,3357392568,Jalan Pendawa,residential,False,0.030005
 3357392563,6320170327,Jalan Sadewa,residential,False,0.066951
-3357392563,3357392586,"Jalan Pendawa, Jalan P. Kresna",residential,False,0.09262
+3357392563,3357392586,"Jalan P. Kresna, Jalan Pendawa",residential,False,0.09262
 3357392565,3357392569,Tanpa Nama,residential,False,0.046425
 3357392565,3357392553,Tanpa Nama,residential,False,0.030121
 3357392565,3357392576,Tanpa Nama,residential,False,0.029307
@@ -4230,7 +4230,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3357392573,6320170329,Jalan Arjuna,residential,False,0.062021
 3357392574,8814337431,Jalan Gondo Sari III,residential,False,0.06188
 3357392574,3357392570,Jalan Gondo Sari Selatan,residential,False,0.028902
-3357392574,3357392536,"Jalan Gondo Sari IV, Jalan Gondo Sari Selatan",residential,False,0.144828
+3357392574,3357392536,"Jalan Gondo Sari Selatan, Jalan Gondo Sari IV",residential,False,0.144828
 3357392575,3357392619,Jalan Udawa,residential,False,0.097289
 3357392575,6694254626,Tanpa Nama,residential,False,0.014058
 3357392575,3357392572,Tanpa Nama,residential,False,0.029753
@@ -4248,7 +4248,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 3357392581,3357392576,Tanpa Nama,residential,False,0.029955
 3357392586,6320170326,Jalan P. Kresna,residential,False,0.005554
 3357392586,3357392593,Jalan R. Sombo,residential,False,0.041273
-3357392586,3357392563,"Jalan Pendawa, Jalan P. Kresna",residential,False,0.09262
+3357392586,3357392563,"Jalan P. Kresna, Jalan Pendawa",residential,False,0.09262
 3357392587,3357392572,Jalan Narayana,residential,False,0.027883
 3357392587,3357392613,Jalan Narayana,residential,False,0.06034
 3357392587,6694254624,Jalan Kakrasana,residential,False,0.06722
@@ -7122,7 +7122,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 5391476398,5391476400,Tanpa Nama,residential,False,0.068274
 5391476400,5391476393,Jalan Sukabumi ll,residential,False,0.03283
 5391476400,5391476398,Tanpa Nama,residential,False,0.068274
-5391476400,1729375516,"Jalan Sukabumi, Jalan Sukabumi ll",residential,False,0.051978
+5391476400,1729375516,"Jalan Sukabumi ll, Jalan Sukabumi",residential,False,0.051978
 5391476413,5391481657,Tanpa Nama,residential,False,0.053963
 5391476413,5391481655,Tanpa Nama,residential,False,0.034663
 5391476413,1729425309,Tanpa Nama,residential,False,0.112589
@@ -8833,10 +8833,10 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 5492730989,5490535849,Jalan Gunung Salak,residential,False,0.013368
 5492730989,1361318834,Jalan Tawes Raya,tertiary,True,0.129963
 5507168161,5507168173,Jalan Perkutut III,residential,False,0.042186
-5507168161,5507168173,"Jalan Perkutut III, Jalan Perkutut IV",residential,False,0.612266
+5507168161,5507168173,"Jalan Perkutut IV, Jalan Perkutut III",residential,False,0.612266
 5507168161,5507168174,Jalan Perkutut III,residential,False,0.062843
 5507168173,5507168161,Jalan Perkutut III,residential,False,0.042186
-5507168173,5507168161,"Jalan Perkutut III, Jalan Perkutut IV",residential,False,0.612266
+5507168173,5507168161,"Jalan Perkutut IV, Jalan Perkutut III",residential,False,0.612266
 5507168174,5507168161,Jalan Perkutut III,residential,False,0.062843
 5507168174,5507168203,Jalan Harkit Raya,residential,False,0.039494
 5507168177,5507168178,Tanpa Nama,living_street,False,0.071076
@@ -9116,7 +9116,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 5507722593,5507722594,"Jalan Macan I, Jalan Macan B",residential,False,0.080984
 5507722594,5507722630,Jalan Macan C,residential,False,0.054196
 5507722594,6585577728,Jalan Macan III,residential,False,0.040058
-5507722594,5507722593,"Jalan Macan I, Jalan Macan B",residential,False,0.080984
+5507722594,5507722593,"Jalan Macan B, Jalan Macan I",residential,False,0.080984
 5507722597,5507722598,Jalan Macan A,residential,False,0.044293
 5507722598,5507722597,Jalan Macan A,residential,False,0.044293
 5507722598,5507722593,Jalan Macan I,residential,False,0.031227
@@ -9240,11 +9240,11 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 5507722678,5507722676,Jalan Macan Raya,residential,False,0.004955
 5507722678,5507722677,Tanpa Nama,residential,False,0.031033
 5507722680,3352638010,Jalan Sili Raya,residential,False,0.084687
-5507722680,5507722683,"Jalan Swadaya, Jalan Sili Raya",residential,False,0.106675
+5507722680,5507722683,"Jalan Sili Raya, Jalan Swadaya",residential,False,0.106675
 5507722680,8370622676,Jalan Swadaya Raya,residential,False,0.023442
 5507722683,5507722377,Jalan Swadaya,residential,False,0.018768
 5507722683,9166798016,Jalan Swadaya V,living_street,False,0.074483
-5507722683,5507722680,"Jalan Swadaya, Jalan Sili Raya",residential,False,0.106675
+5507722683,5507722680,"Jalan Sili Raya, Jalan Swadaya",residential,False,0.106675
 5507722684,6320170344,Tanpa Nama,residential,False,0.013428
 5507722684,5507722599,Jalan Lombok,residential,False,0.058189
 5507722684,5507722635,Jalan Lombok,residential,False,0.157288
@@ -12089,7 +12089,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 6317385824,8794820124,Jalan Kasuari II,residential,False,0.147691
 6317501018,6317501021,Tanpa Nama,living_street,False,0.057027
 6317501021,6317501018,Tanpa Nama,living_street,False,0.057027
-6317501021,1729426461,"Jalan KH. Agus Salim, Proyek Bekasi",tertiary,False,0.110495
+6317501021,1729426461,"Proyek Bekasi, Jalan KH. Agus Salim",tertiary,False,0.110495
 6317501021,5209754196,Jalan KH. Agus Salim,tertiary,False,0.049513
 6317501044,5492527429,Jalan Kemakmuran III,living_street,False,0.010724
 6317501044,8509980512,Marsaid 1,living_street,False,0.055396
@@ -12361,7 +12361,7 @@ asal_node,tujuan_node,nama_jalan,highway,satu_arah,jarak_km
 6507535640,9682208492,Tanpa Nama,residential,False,0.011231
 6537696743,5513213058,Tanpa Nama,living_street,False,0.027976
 6537696743,3352638342,Jalan Gang Kinibalu IV,residential,False,0.045353
-6537696743,3352638297,"Jalan Gang Kinibalu IV, Jalan Sili Raya",residential,False,0.047388
+6537696743,3352638297,"Jalan Sili Raya, Jalan Gang Kinibalu IV",residential,False,0.047388
 6551980239,2604370636,Jalan Kemakmuran,tertiary,True,0.015726
 6551980239,6552098502,Tanpa Nama,living_street,False,0.056152
 6552098499,2604370643,Marsaid 1,living_street,False,0.038938

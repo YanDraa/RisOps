@@ -1,0 +1,3 @@
+skenario,laju_kedatangan_kendaraan_per_jam,laju_pelayanan_kendaraan_per_jam,jumlah_server,distribusi_kedatangan,distribusi_pelayanan
+M/M/1 (Kondisi Awal),12,15,1,Poisson,Eksponensial
+M/M/2 (Penambahan 1 Server),12,15,2,Poisson,Eksponensial
