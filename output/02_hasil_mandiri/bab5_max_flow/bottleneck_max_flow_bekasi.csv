@@ -1,0 +1,34 @@
+Asal_Node,Tujuan_Node,Nama_Jalan,Highway,Lanes,Kapasitas_Awal,Aliran_Terpakai,Kapasitas_Residual,Status
+3239636875,13597074889,Jalan Pintu Air,unclassified,2,900,250,650,Ruas Aktif
+13597074889,5513077118,Jalan Pintu Air,unclassified,2,900,250,650,Ruas Aktif
+3239636894,3239636875,Jalan Pintu Air,tertiary,2,1400,250,1150,Ruas Aktif
+5513077099,3239636894,Jalan Pintu Air,tertiary,2,1400,250,1150,Ruas Aktif
+3254707310,5509974697,Jalan Perjuangan,primary,2,2400,250,2150,Ruas Aktif
+5509974697,6552983101,Tanpa Nama,residential,1,400,250,150,Ruas Aktif
+10019434469,5512778363,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+7702090877,10019434469,Jalan Bintang Raya,residential,1,400,250,150,Ruas Aktif
+3254709375,3254709376,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+3254709376,8667230476,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+5512778124,3254709375,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+8667230476,5512907871,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+5521643584,3469731315,Tanpa Nama,living_street,1,250,250,0,Bottleneck Utama (Min-Cut)
+4586884762,12508570374,Tanpa Nama,primary,2,2400,250,2150,Ruas Aktif
+12508570374,6316614675,Jalan Bulevar Selatan,primary,2,2400,250,2150,Ruas Aktif
+5512907868,4586884762,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+6552983101,10111779556,Tanpa Nama,residential,1,400,250,150,Ruas Aktif
+5512777993,5512778301,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+5512778357,5512777993,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+5512778301,6585577702,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+5512777997,5512778002,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+6585577702,5512777997,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+5512778002,5512778124,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+5512778363,5512778357,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+5512907424,9107396288,Tanpa Nama,residential,1,400,250,150,Ruas Aktif
+9107396288,6731281011,Tanpa Nama,residential,1,400,250,150,Ruas Aktif
+5512907427,5512907424,Tanpa Nama,residential,1,400,250,150,Ruas Aktif
+10111779556,5512907427,Tanpa Nama,residential,1,400,250,150,Ruas Aktif
+5512907871,5512907868,Jalan Kyai Haji Muchtar Tabrani,tertiary,2,1400,250,1150,Ruas Aktif
+5513077089,5513077099,Teluk Pucung,tertiary,2,1400,250,1150,Ruas Aktif
+6731281011,5513077089,Tanpa Nama,residential,1,400,250,150,Ruas Aktif
+5513077118,5521643584,Jalan Pintu Air,unclassified,2,900,250,650,Ruas Aktif
+6316614675,3254707310,Jalan Bulevar Selatan,primary,2,2400,250,2150,Ruas Aktif

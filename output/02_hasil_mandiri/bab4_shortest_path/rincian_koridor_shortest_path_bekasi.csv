@@ -1,0 +1,20 @@
+Skenario,Nama_Jalan,Kelas_Highway,Jumlah_Segmen_OSM,Jarak_km,Kumulatif_km
+Baseline (Normal),Jalan Bintang Raya,residential,1,0.0646,0.0646
+Baseline (Normal),Jalan Kyai Haji Muchtar Tabrani,tertiary,14,1.4727,1.5373
+Baseline (Normal),Tanpa Nama,primary,1,0.0039,1.5412
+Baseline (Normal),Jalan Bulevar Selatan,primary,2,0.0986,1.6398
+Baseline (Normal),Jalan Perjuangan,primary,10,0.5512,2.191
+Baseline (Normal),Jalan Pintu Air,tertiary,5,0.7505,2.9415
+Baseline (Normal),Tanpa Nama,living_street,1,0.2239,3.1654
+What-If (Ruas Ditutup),Jalan Bintang Raya,residential,1,0.0646,0.0646
+What-If (Ruas Ditutup),Jalan Kyai Haji Muchtar Tabrani,tertiary,9,0.8716,0.9362
+What-If (Ruas Ditutup),Jalan Akses Kampung Te,tertiary,4,0.2021,1.1383
+What-If (Ruas Ditutup),Jalan Bulevar Utara,tertiary,1,0.2627,1.401
+What-If (Ruas Ditutup),Tanpa Nama,primary,1,0.0152,1.4162
+What-If (Ruas Ditutup),Jalan Bulevar Ahmad Yani,primary,3,0.3675,1.7837
+What-If (Ruas Ditutup),Jalan Bulevar Selatan,primary,2,0.1961,1.9798
+What-If (Ruas Ditutup),Tanpa Nama,primary,2,0.0218,2.0016
+What-If (Ruas Ditutup),Jalan Bulevar Selatan,primary,2,0.0986,2.1002
+What-If (Ruas Ditutup),Jalan Perjuangan,primary,10,0.5512,2.6514
+What-If (Ruas Ditutup),Jalan Pintu Air,tertiary,5,0.7505,3.4019
+What-If (Ruas Ditutup),Tanpa Nama,living_street,1,0.2239,3.6258

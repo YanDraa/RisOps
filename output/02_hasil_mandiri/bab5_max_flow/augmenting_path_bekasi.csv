@@ -1,0 +1,3 @@
+Iterasi,Jumlah_Simpul,Jalur_Node_Ringkas,Aliran_Tambahan_Kend_Per_Jam,Total_Kumulatif_Kend_Per_Jam,Skenario
+1,34,7702090877 -> ... (34 simpul) -> 3469731315,250,250,Baseline
+1,34,7702090877 -> ... (34 simpul) -> 3469731315,125,125,What-If (-50%)

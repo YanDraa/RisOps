@@ -1,0 +1,3 @@
+Skenario,Aliran_Maksimum_Kend_Per_Jam,Jumlah_Augmenting_Path,Ruas_Bottleneck,Kapasitas_Ruas_Bottleneck,Selisih_Kend_Per_Jam,Selisih_Persen
+Baseline (Kapasitas OSM Penuh),250,1,"5521643584 -> 3469731315 (Tanpa Nama, living_street)",250,0,0.0
+What-If (-50% Kapasitas Bottleneck),125,1,"5521643584 -> 3469731315 (Tanpa Nama, living_street)",125,-125,-50.0
