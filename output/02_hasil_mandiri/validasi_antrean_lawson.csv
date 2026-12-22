@@ -1,0 +1,5 @@
+Sumber_Atau_Model,Jumlah_Server,Laju_Kedatangan_Per_Jam,Laju_Pelayanan_Per_Jam,Utilisasi_Persen,Probabilitas_Kosong_Persen,Lq_Pelanggan,Ls_Pelanggan,Wq_Menit,Ws_Menit,Catatan
+Empiris Excel (Observasi Lawson),1,19.7974,53.4521,37.04,10.0,3.8105,4.1809,11.5486,12.6711,Waktu tunggu aktual dari kolom Waiting Time in Queue (terpengaruh burst & Meals/Coffee Corner).
+"Teori M/M/1 (Payment Murni, n=99)",1,19.7974,53.4521,37.04,62.96,0.2179,0.5882,0.6603,1.7828,Model stasioner 1 kasir khusus layanan Payment (n=99 selang positif).
+Teori M/M/1 (Sensitivitas n=100),1,19.9973,53.4521,37.41,62.59,0.2236,0.5977,0.671,1.7935,Pembanding jika rata-rata interarrival Excel (3.0004 menit) dipakai langsung.
+"Teori M/M/2 (2 Kasir, Payment Murni)",2,19.7974,53.4521,18.52,68.75,0.0132,0.3835,0.0399,1.1624,Simulasi penambahan 1 kasir paralel dengan kapasitas layanan sama.

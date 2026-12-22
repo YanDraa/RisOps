@@ -1,0 +1,7 @@
+Skenario,Faktor_Kedatangan,Model,Jumlah_Server,Laju_Kedatangan_Per_Jam,Laju_Pelayanan_Per_Jam,Utilisasi_Persen,Probabilitas_Kosong_Persen,Lq_Pelanggan,Ls_Pelanggan,Wq_Menit,Ws_Menit
+Baseline (Aktual),1.0x,M/M/1 (1 Kasir),1,19.7974,53.4521,37.04,62.96,0.2179,0.5882,0.6603,1.7828
+Baseline (Aktual),1.0x,M/M/2 (2 Kasir),2,19.7974,53.4521,18.52,68.75,0.0132,0.3835,0.0399,1.1624
+Jam Sibuk (+50% Kedatangan),1.5x,M/M/1 (1 Kasir),1,29.696,53.4521,55.56,44.44,0.6945,1.25,1.4032,2.5257
+Jam Sibuk (+50% Kedatangan),1.5x,M/M/2 (2 Kasir),2,29.696,53.4521,27.78,56.52,0.0465,0.602,0.0939,1.2164
+Jam Sibuk Ekstrem (+100% Kedatangan),2.0x,M/M/1 (1 Kasir),1,39.5947,53.4521,74.08,25.92,2.1165,2.8573,3.2073,4.3298
+Jam Sibuk Ekstrem (+100% Kedatangan),2.0x,M/M/2 (2 Kasir),2,39.5947,53.4521,37.04,45.95,0.1178,0.8585,0.1785,1.301
