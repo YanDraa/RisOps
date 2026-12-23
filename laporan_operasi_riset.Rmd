@@ -6,14 +6,18 @@ output:
     toc: false
     number_sections: false
     highlight: tango
-geometry: a4paper,left=4cm,right=3cm,top=3cm,bottom=3cm
-fontsize: 12pt
+geometry: a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm
+fontsize: 11pt
 header-includes:
 - \usepackage{mathptmx}
 - \usepackage{fancyhdr}
 - \usepackage{graphicx}
 - \usepackage{float}
 - \usepackage{booktabs}
+- \usepackage{caption}
+- \DeclareCaptionFont{cap95}{\fontsize{9.5}{11.5}\selectfont}
+- \captionsetup[table]{position=top,font=cap95}
+- \captionsetup[figure]{position=bottom,font=cap95}
 - \usepackage{xurl}
 - \usepackage[none]{hyphenat}
 - \hyphenpenalty=10000
@@ -40,8 +44,8 @@ header-includes:
 - \renewcommand{\headrulewidth}{0.5pt}
 - \renewcommand{\footrulewidth}{0.5pt}
 - "\\makeatletter\n\\renewcommand\\section{\\@startsection{section}{1}{\\z@}{-10pt
-  \\@plus -2pt \\@minus -2pt}{4pt \\@plus 1pt}{\\normalfont\\fontsize{12}{14}\\selectfont\\bfseries}}\n\\renewcommand\\subsection{\\@startsection{subsection}{2}{\\z@}{-8pt
-  \\@plus -2pt \\@minus -2pt}{3pt \\@plus 1pt}{\\normalfont\\fontsize{12}{14}\\selectfont\\bfseries}}\n\\makeatother\n"
+  \\@plus -2pt \\@minus -2pt}{4pt \\@plus 1pt}{\\normalfont\\fontsize{13}{15.5}\\selectfont\\bfseries}}\n\\renewcommand\\subsection{\\@startsection{subsection}{2}{\\z@}{-8pt
+  \\@plus -2pt \\@minus -2pt}{3pt \\@plus 1pt}{\\normalfont\\fontsize{11}{13.5}\\selectfont\\bfseries}}\n\\makeatother\n"
 ---
 
 ```{r setup, include=FALSE}
@@ -84,8 +88,33 @@ fmt_int <- function(x) {
   formatC(as.numeric(x), format = "f", digits = 0, decimal.mark = ",", big.mark = ".")
 }
 
+sisip_sebelum <- function(teks, penanda, sisipan) {
+  pos <- regexpr(penanda, teks, fixed = TRUE)
+  if (pos[1] > 0L) {
+    paste0(
+      substr(teks, 1L, pos[1] - 1L),
+      sisipan,
+      substr(teks, pos[1], nchar(teks))
+    )
+  } else {
+    teks
+  }
+}
+
+knitr::knit_hooks$set(chunk = function(x, options) {
+  if (!is.null(options$sumber_fig) && knitr::is_latex_output()) {
+    s_txt <- paste0(
+      "\n\\par\\vspace{2pt}\\noindent{\\fontsize{9}{11}\\selectfont\\textit{Sumber: ",
+      options$sumber_fig,
+      "}\\par}\n"
+    )
+    x <- sisip_sebelum(x, "\\end{figure}", s_txt)
+  }
+  x
+})
+
 rapikan_tabel <- function(tbl, lebar_kolom = NULL, font_size = NULL,
-                          scale_down = FALSE) {
+                          scale_down = FALSE, sumber = NULL) {
   if (!has_kableExtra || !knitr::is_latex_output()) return(tbl)
   opsi <- if (scale_down) c("scale_down", "HOLD_position") else "HOLD_position"
   hasil <- kableExtra::kable_styling(
@@ -97,6 +126,17 @@ rapikan_tabel <- function(tbl, lebar_kolom = NULL, font_size = NULL,
     for (idx in names(lebar_kolom)) {
       hasil <- kableExtra::column_spec(hasil, as.integer(idx), width = lebar_kolom[[idx]])
     }
+  }
+  if (!is.null(sumber)) {
+    txt <- as.character(hasil)
+    cat_sumber <- paste0(
+      "\n\\par\\vspace{3pt}\\noindent{\\fontsize{9}{11}\\selectfont\\textit{Sumber: ",
+      sumber,
+      "}\\par}\n"
+    )
+    txt[1] <- sisip_sebelum(txt[1], "\\end{table}", cat_sumber)
+    attributes(txt) <- attributes(hasil)
+    hasil <- txt
   }
   hasil
 }
@@ -133,6 +173,8 @@ if (!file.exists("logoITSB.png")) {
 \vspace{0.25cm}
 {\large \bfseries NIM: 52250059\par}
 {\large \bfseries Program Studi Sains Data\par}
+\vspace{0.25cm}
+{\normalsize Repositori Publik: \url{https://github.com/YanDraa/RisOps}\par}
 
 \vfill
 {\large \bfseries Institut Teknologi Sains Bandung\par}
@@ -150,7 +192,7 @@ if (!file.exists("logoITSB.png")) {
 
 # Ringkasan Eksekutif {-}
 
-Laporan ini menerapkan tiga metode inti Operasi Riset pada studi kasus logistik dan validasi data terbuka. Metode tersebut mencakup Teori Antrean ($M/M/1$ dan $M/M/2$), *Shortest Path* (Algoritma Dijkstra), serta *Maximum Flow* (Algoritma Edmonds-Karp). Pada dataset dasar, penambahan fasilitas kedua memangkas waktu tunggu 95,24% dari 16,00 menjadi 0,7619 menit. Rute terpendek optimal menempuh 13 km melalui empat segmen, sedangkan aliran maksimum mencapai 18 unit/hari dengan hambatan awal pada dua ruas keluar gudang. Pada validasi data sekunder *Lawson Binus Syahdan*, model kasir terisolasi memprediksi tunggu 0,6603 menit, jauh di bawah rata-rata empiris 11,5486 menit karena beban *Meals/Coffee Corner* menekan kapasitas efektif. Pada jaringan OpenStreetMap Bekasi, rute terpendek berjarak 3,1655 km (+14,55% saat satu segmen ditutup), sedangkan aliran maksimum terkunci pada 250 kendaraan/jam oleh ruas akses *living_street* Stasiun Bekasi. Kedua validasi tersebut menguji entitas non-logistik terpisah tanpa observasi gudang primer maupun data tarif dan sinyal lalu lintas. Rentang sensitivitas mencatat kenaikan jarak hingga +81,30% bila koridor ditutup penuh dan kondisi *overload* 130--173% pada satu petugas saat beban naik +50--100%. Setelah koreksi dua arah dan variasi hambatan samping, kapasitas Bekasi berkisar 150--250 kendaraan/jam ke titik akhir Stasiun Bekasi, 425--800 kendaraan/jam di gerbang asal, dan 840--1.400 kendaraan/jam pada koridor kolektor *multi-sink*.
+Laporan ini menerapkan tiga metode inti Operasi Riset pada studi kasus logistik dan validasi data terbuka (seluruh kode sumber, dataset, dan hasil tersedia pada repositori publik \url{https://github.com/YanDraa/RisOps}). Metode tersebut mencakup Teori Antrean ($M/M/1$ dan $M/M/2$), *Shortest Path* (Algoritma Dijkstra), serta *Maximum Flow* (Algoritma Edmonds-Karp). Pada dataset dasar, penambahan fasilitas kedua memangkas waktu tunggu 95,24% dari 16,00 menjadi 0,7619 menit. Rute terpendek optimal menempuh 13 km melalui empat segmen, sedangkan aliran maksimum mencapai 18 unit/hari dengan hambatan awal pada dua ruas keluar gudang. Pada validasi data sekunder *Lawson Binus Syahdan*, model kasir terisolasi memprediksi tunggu 0,6603 menit, jauh di bawah rata-rata empiris 11,5486 menit karena beban *Meals/Coffee Corner* menekan kapasitas efektif. Pada jaringan OpenStreetMap Bekasi, rute terpendek berjarak 3,1655 km (+14,55% saat satu segmen ditutup), sedangkan aliran maksimum terkunci pada 250 kendaraan/jam oleh ruas akses *living_street* Stasiun Bekasi. Kedua validasi tersebut menguji entitas non-logistik terpisah tanpa observasi gudang primer maupun data tarif dan sinyal lalu lintas. Rentang sensitivitas mencatat kenaikan jarak hingga +81,30% bila koridor ditutup penuh dan kondisi *overload* 130--173% pada satu petugas saat beban naik +50--100%. Setelah koreksi dua arah dan variasi hambatan samping, kapasitas Bekasi berkisar 150--250 kendaraan/jam ke titik akhir Stasiun Bekasi, 425--800 kendaraan/jam di gerbang asal, dan 840--1.400 kendaraan/jam pada koridor kolektor *multi-sink*.
 
 # BAB I. Pendahuluan dan Identifikasi Masalah
 
@@ -183,8 +225,8 @@ Selain penyelesaian dataset dasar soal, laporan ini melakukan validasi algoritmi
 Ruang lingkup kajian dibatasi agar setiap klaim tetap selaras dengan bukti yang tersedia di repositori:
 
 1. **Dataset Dasar (Bagian C):** Seluruh parameter masukan mengikuti nilai soal resmi pada \path{parameter_antrean_pdf.csv}, \path{jarak_rute_pdf.csv}, dan \path{kapasitas_aliran_pdf.csv}.
-2. **Validasi Sekunder Teori Antrean:** Data kasir *Lawson Binus Syahdan* ($n = 100$ pelanggan pukul 12.00.00--17.02.37) dianalisis dari nol tanpa memakai hasil simulasi Arena maupun uji-t lembar sumber. Tanggal pengamatan tidak tercantum di sumber, sedangkan identitas mahasiswa pembuat dataset asal dijaga kerahasiaannya; oleh sebab itu, bukti observasi primer bertanggal, dokumentasi situasi tanpa wajah, dan lembar pencatatan lapangan (Bagian I.1--I.2) belum tersedia apabila kajian tidak memakai substitusi data sekunder atas izin dosen.
-3. **Validasi Sekunder Jaringan Jalan:** Graf mobil OSM (`network_type = "drive"`) dalam radius 2.400 m dari titik tengah koridor Bekasi Utara--Stasiun Bekasi diekstrak pada 22 Desember 2026 sebagai graf statis. Model graf ini belum memuat fase lampu lalu lintas, gangguan cuaca, maupun arus waktu nyata. Penilaian biaya ekonomi dan kejenuhan jalan juga belum didukung survei lapangan karena belum tersedianya data tarif upah *server*, nilai waktu tunggu armada, serta survei rasio volume terhadap kapasitas (V/C) dan Alat Pemberi Isyarat Lalu Lintas (APILL) Bekasi. Seluruh keterbatasan data tersebut dicatat secara terbuka untuk menjaga kejujuran pelaporan sesuai pedoman integritas akademik.
+2. **Validasi Sekunder Teori Antrean (Disetujui Dosen):** Penggunaan data sekunder terbuka *Lawson Binus Syahdan* (Zenodo `18159579`, $n = 100$ pelanggan pukul 12.00.00--17.02.37) telah dikonfirmasi dan disetujui dosen pengampu sebagai pengganti observasi lapangan primer, dan dianalisis dari nol tanpa memakai hasil simulasi Arena maupun uji-t lembar sumber. Keterbatasan bawaan lembar sumber meliputi tidak tercantumnya tanggal pengamatan maupun jumlah staf aktif per jam di Excel, terpotongnya jendela 17.00--17.59 pada pelanggan ke-100 ($n = 1$), adanya 18 kejadian tumpang tindih pada layanan *Payment*, serta kerahasiaan identitas penyusun pada lembar `Group Members` yang tidak disalin demi privasi.
+3. **Validasi Sekunder Jaringan Jalan (Disetujui Dosen):** Penggunaan graf mobil OpenStreetMap (`network_type = "drive"`) dalam radius 2.400 m dari titik tengah koridor Bekasi Utara--Stasiun Bekasi juga telah dikonfirmasi dan disetujui dosen sebagai pengganti survei lapangan primer, dengan *snapshot* statis beku pada berkas \path{data/02_data_mandiri/osm_bekasi_drive.graphml} (filter tanggal Overpass `2026-12-23T09:54:25Z`; *timestamp* basis data `2026-12-23T10:31:21Z`, 23 Desember 2026). Keterbatasan strukturalnya mencakup proporsi lajur *default* sebesar 92,20% (13.981 dari 15.163 baris graf *MultiDiGraph*), segmen akhir `5521643584 -> 3469731315` bertag asli `lanes = 1`, ketiadaan atribut `maxspeed`, Alat Pemberi Isyarat Lalu Lintas (APILL), rasio volume terhadap kapasitas (V/C), batas tonase truk, perlintasan sebidang rel kereta api, dan tarif biaya operasional, serta status Stasiun Bekasi sebagai akses publik `living_street` dan bukan dermaga logistik. Seluruh keterbatasan tersebut diuraikan sebagai paragraf terbuka untuk menjaga kejujuran pelaporan sesuai pedoman integritas akademik.
 4. **Lingkungan Komputasi:** Pengolahan data dan uji statistik dijalankan pada Python 3.12.10 memakai pustaka `pandas` 3.0.5 (McKinney, 2010), `networkx` 3.7 (Hagberg dkk., 2008), `osmnx` 2.2.0 (Boeing, 2025), `scipy` 1.18.1 (Virtanen dkk., 2020), dan `matplotlib` 3.11.2 (Hunter, 2007). Penyiapan naskah memakai R 4.5.1 (R Core Team, 2025) beserta paket `knitr` 1.50 (Xie, 2025), `readr` 2.1.5 (Wickham dkk., 2024), dan `kableExtra` 1.4.0 (Zhu, 2024).
 
 ## E. Sistematika Penulisan
@@ -243,7 +285,7 @@ Algoritma Edmonds-Karp menyempurnakan kerangka Ford-Fulkerson dengan memakai *Br
 
 Pada domain jaringan transportasi, graf jalan mobil diekstrak dari OSM memakai `osmnx` (Boeing, 2017; Boeing, 2025). Kajian kelengkapan global oleh Barrington-Leigh & Millard-Ball (2017) serta uji kualitas oleh Girres & Touya (2010) menunjukkan cakupan spasial peta terbuka sudah tinggi, namun atribut teknis seperti jumlah lajur dan batas kecepatan masih sering kosong. Loder dkk. (2019) menyoroti ketergantungan kapasitas makro jalan kota pada topologi simpul, sedangkan Pirra dkk. (2021) menegaskan perubahan rute angkutan barang saat impedansi kecepatan disertakan. Oleh karena itu, kajian koridor Bekasi menyertakan uji kepekaan terhadap lajur *default*, kecepatan antarkelas jalan, dan lokasi titik *sink*.
 
-**Kerangka Kapasitas Jalan Indonesia (MKJI 1997 vs PKJI 2023):** Penentuan kapasitas ruas jalan pada BAB V.B merujuk kerangka Manual Kapasitas Jalan Indonesia (MKJI) No. 036/T/BM/1997 (Direktorat Jenderal Bina Marga, 1997) dan Pedoman Kapasitas Jalan Indonesia (PKJI) 2023 melalui Surat Edaran (SE) Dirjen Bina Marga No. 09/P/BM/2023 (Direktorat Jenderal Bina Marga, 2023). MKJI 1997 mengukur kapasitas dalam satuan mobil penumpang per jam (`smp/jam`), sedangkan PKJI 2023 beralih ke satuan kendaraan ringan per jam (`skr/jam`) berbasis faktor ekivalen kendaraan ringan (`ekr`). MKJI 1997 memakai kapasitas dasar ($C_0$) sebesar 1.650 `smp/jam/lajur` untuk jalan terbagi `4/2 D` dan 2.900 `smp/jam` total dua arah untuk `2/2 UD`, dengan koreksi lebar jalur ($FC_W$), pemisah arah ($FC_{SP}$), hambatan samping ($FC_{SF}$), serta ukuran kota ($FC_{CS}$). PKJI 2023 memperbarui $C_0$ jalan perkotaan terbagi `4/2-T` menjadi 1.700 `skr/jam/lajur` dan `2/2-TT` menjadi 2.800 `skr/jam` total dua arah. Pedoman terbaru itu memakai simbol koreksi lebar lajur ($F_{CLJ}$), pemisah arah ($F_{CPA}$), hambatan samping ($F_{CHS}$), dan ukuran kota ($F_{CUK}$), serta merinci kapasitas simpang APILL.
+**Kerangka Kapasitas Jalan Indonesia (MKJI 1997 vs PKJI 2023):** Penentuan kapasitas ruas jalan pada BAB V.B merujuk kerangka Manual Kapasitas Jalan Indonesia (MKJI) No. 036/T/BM/1997 (Direktorat Jenderal Bina Marga, 1997) dan Pedoman Kapasitas Jalan Indonesia (PKJI) 2023 melalui Pedoman Bina Marga No. 09/P/BM/2023 dan Surat Edaran (SE) Dirjen Bina Marga No. 09/SE/Db/2023 (Direktorat Jenderal Bina Marga, 2023). MKJI 1997 mengukur kapasitas dalam satuan mobil penumpang per jam (`smp/jam`), sedangkan PKJI 2023 beralih ke satuan kendaraan ringan per jam (`skr/jam`) berbasis faktor ekivalen kendaraan ringan (`ekr`). MKJI 1997 memakai kapasitas dasar ($C_0$) sebesar 1.650 `smp/jam/lajur` untuk jalan terbagi `4/2 D` dan 2.900 `smp/jam` total dua arah untuk `2/2 UD`, dengan koreksi lebar jalur ($FC_W$), pemisah arah ($FC_{SP}$), hambatan samping ($FC_{SF}$), serta ukuran kota ($FC_{CS}$). PKJI 2023 memperbarui $C_0$ jalan perkotaan terbagi `4/2-T` menjadi 1.700 `skr/jam/lajur` dan `2/2-TT` menjadi 2.800 `skr/jam` total dua arah. Pedoman terbaru itu memakai simbol koreksi lebar lajur ($F_{CLJ}$), pemisah arah ($F_{CPA}$), hambatan samping ($F_{CHS}$), dan ukuran kota ($F_{CUK}$), serta merinci kapasitas simpang APILL.
 
 *Snapshot* OSM koridor Bekasi tidak memuat lebar lajur lapangan, tipe median, hambatan samping, maupun komposisi kendaraan untuk mengonversi `smp/jam` atau `skr/jam` ke satuan kendaraan. Sebagai heuristik awal di `03_validasi_max_flow.ipynb`, Tabel 1 menetapkan parameter kapasitas per lajur dengan penyamaan sementara satu kendaraan sama dengan satu `smp` (mengabaikan ekivalensi truk yang lebih besar dari satu maupun proporsi sepeda motor). Untuk kelas primer (`primary` = 1.200 kend/jam/lajur), angka tersebut setara faktor reduksi sekitar 0,71--0,73 terhadap $C_0$ jalan terbagi perkotaan untuk menampung hambatan samping umum. Sebaliknya, nilai jalan kolektor hingga `living_street` (250--400 kend/jam/lajur) merupakan perkiraan heuristik bertingkat, bukan turunan $C_0$ jalan tak terbagi `2/2-TT` yang kapasitas lapangannya dihitung total dua arah dan peka terhadap lebar jalan.
 
@@ -297,8 +339,9 @@ rapikan_tabel(
     booktabs = TRUE,
     caption  = fmt_cap("Parameter Kapasitas per Lajur dan Lajur *Default* pada Pemodelan Graf OpenStreetMap")
   ),
-  lebar_kolom = c("1" = "3.4cm", "2" = "2.2cm", "3" = "1.3cm", "4" = "5.3cm"),
-  font_size = 9
+  lebar_kolom = c("1" = "3.6cm", "2" = "2.4cm", "3" = "1.5cm", "4" = "6.8cm"),
+  font_size = 9.5,
+  sumber = "Parameter asumsi penulis mengacu pada kerangka MKJI (1997), PKJI (2023), dan skema kategori OpenStreetMap (\\path{03_validasi_max_flow.ipynb})."
 )
 ```
 
@@ -324,8 +367,9 @@ if (file.exists(path_param_antrean)) {
       booktabs = TRUE,
       caption  = fmt_cap("Parameter Masukan Model Antrean Dataset Dasar (Bagian C.1)")
     ),
-    lebar_kolom = c("1" = "3.6cm", "2" = "1.5cm", "3" = "1.3cm", "4" = "1.3cm", "5" = "1.6cm", "6" = "2.0cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "3.9cm", "2" = "1.9cm", "3" = "1.7cm", "4" = "1.6cm", "5" = "2.1cm", "6" = "2.4cm"),
+    font_size = 9.5,
+    sumber = "Dataset dasar soal studi kasus (\\path{data/01_dataset_pdf/bab3_antrean/parameter_antrean_pdf.csv})."
   )
 } else {
   cat("*File parameter antrean PDF belum tersedia di data/01_dataset_pdf/bab3_antrean/.*\n")
@@ -400,15 +444,16 @@ if (file.exists(path_antrean_csv)) {
       align    = c("l", "r", "r"),
       caption  = fmt_cap("Perbandingan Kinerja M/M/1 vs M/M/2: Penambahan *Server* Menurunkan Waktu Tunggu 95,24%")
     ),
-    lebar_kolom = c("1" = "7.5cm", "2" = "2.0cm", "3" = "2.0cm"),
-    font_size = 10
+    lebar_kolom = c("1" = "9.0cm", "2" = "2.5cm", "3" = "2.5cm"),
+    font_size = 10,
+    sumber = "Hasil pengolahan penulis dari \\path{parameter_antrean_pdf.csv} (\\path{output/01_hasil_pdf/perbandingan_antrean_pdf.csv})."
   )
 } else {
   cat("*File hasil antrean belum tersedia di output/01_hasil_pdf/.*\n")
 }
 ```
 
-```{r grafik-antrean, out.width="95%", fig.align="center", fig.cap=fmt_cap("Penambahan *Server* Kedua (M/M/2) Memangkas Waktu Tunggu Antrean 95,24% pada Dataset Dasar")}
+```{r grafik-antrean, out.width="95%", fig.align="center", fig.cap=fmt_cap("Penambahan *Server* Kedua (M/M/2) Memangkas Waktu Tunggu Antrean 95,24% pada Dataset Dasar"), sumber_fig="Hasil pengolahan penulis dari \\path{parameter_antrean_pdf.csv} (\\path{output/01_hasil_pdf/grafik_antrean_pdf.png})."}
 path_antrean_png <- "output/01_hasil_pdf/grafik_antrean_pdf.png"
 if (file.exists(path_antrean_png)) {
   include_graphics(path_antrean_png)
@@ -419,7 +464,7 @@ if (file.exists(path_antrean_png)) {
 
 ## B. Validasi Mandiri & Analisis *What-If* — Data Sekunder *Lawson Binus Syahdan*
 
-**Keterangan Sumber Data (Kejujuran Akademis):** Analisis ini memakai data sekunder terbuka dari Zenodo (Kontributor Zenodo 18159579, 2026; lisensi `CC-BY-4.0`, lembar `Field Observation Data`, $n = 100$ pelanggan pukul 12.00.00--17.02.37) dan bukan pengamatan lapangan pribadi. Tanggal pengamatan spesifik tidak tercantum pada lembar sumber (`Gantt Chart` hanya mencatat rentang November--Januari), sedangkan nama pada lembar `Group Members` tidak disalin demi privasi. Sebagai catatan seleksi, dataset antrean perbankan Nigeria oleh Bishop dkk. (2018) dievaluasi sebagai pembanding dan tidak digunakan karena ketidakkonsistenan stempel waktu kedatangan serta ketiadaan jumlah *teller*.
+**Keterangan Sumber Data (Kejujuran Akademis):** Analisis ini memakai data sekunder terbuka dari Zenodo (Kontributor Zenodo 18159579, 2026; lisensi `CC-BY-4.0`, lembar `Field Observation Data`, $n = 100$ pelanggan pukul 12.00.00--17.02.37) yang penggunaannya telah dikonfirmasi dan disetujui dosen pengampu sebagai pengganti observasi lapangan primer. Tanggal pengamatan spesifik serta jumlah staf aktif per jam tidak tercantum pada lembar sumber (`Gantt Chart` hanya mencatat rentang November--Januari), sedangkan nama pada lembar `Group Members` tidak disalin demi privasi. Sebagai catatan seleksi, dataset antrean perbankan Nigeria oleh Bishop dkk. (2018) dievaluasi sebagai pembanding dan tidak digunakan karena ketidakkonsistenan stempel waktu kedatangan serta ketiadaan jumlah *teller*.
 
 Seluruh data kasir *Payment* pada \path{data/02_data_mandiri/bab3_antrean/antrian_lawson.csv} memenuhi urutan waktu tanpa anomali (0 pelanggaran \path{waktu_datang} $\le$ \path{waktu_mulai_layanan} $\le$ \path{waktu_selesai_layanan}), lalu diolah dari nol di \path{src/validasi_mandiri/01_validasi_antrean.ipynb}:
 
@@ -474,8 +519,9 @@ if (file.exists(path_lawson_csv)) {
       align    = c("l", "r", "r", "r", "r"),
       caption  = fmt_cap("Perbandingan Empiris Excel vs Model Teoritis M/M/1 dan M/M/2 (*Lawson Binus Syahdan*, Zenodo 18159579)")
     ),
-    lebar_kolom = c("1" = "4.6cm", "2" = "1.7cm", "3" = "1.8cm", "4" = "2.0cm", "5" = "1.8cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "5.4cm", "2" = "2.1cm", "3" = "2.1cm", "4" = "2.3cm", "5" = "2.1cm"),
+    font_size = 9,
+    sumber = "Pengolahan penulis (\\path{01_validasi_antrean.ipynb}, \\path{validasi_antrean_lawson.csv}) dari data sekunder \\textit{Lawson Binus Syahdan} (Zenodo Record 18159579, \\texttt{CC-BY-4.0})."
   )
 } else {
   cat("*File validasi antrean Lawson belum tersedia di output/02_hasil_mandiri/bab3_antrean/.*\n")
@@ -566,8 +612,9 @@ rapikan_tabel(
     booktabs = TRUE,
     caption  = fmt_cap("Statistik Ketidakpastian *Batch Means*, Uji Kebaikan Suai, dan Kontrol $M/G/1$ (*Lawson Binus Syahdan*)")
   ),
-  lebar_kolom = c("1" = "5.0cm", "2" = "7.8cm"),
-  font_size = 9.5
+  lebar_kolom = c("1" = "5.5cm", "2" = "9.4cm"),
+  font_size = 9.5,
+  sumber = "Hasil perhitungan statistik langsung penulis di R/Python dari \\path{antrian_lawson.csv} (sumber asal: Zenodo Record 18159579, \\texttt{CC-BY-4.0})."
 )
 ```
 
@@ -627,8 +674,9 @@ if (has_readxl) {
       align    = c("l", "r", "r", "r", "r", "r", "r"),
       caption  = fmt_cap("Dekomposisi Beban Kerja Tiga Stasiun Layanan pada Lembar Sumber Excel *Lawson* (Rata-Rata Dihitung per $n = 100$)")
     ),
-    lebar_kolom = c("1" = "3.0cm", "2" = "1.4cm", "3" = "1.5cm", "4" = "1.2cm", "5" = "1.5cm", "6" = "1.5cm", "7" = "1.0cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "3.5cm", "2" = "1.6cm", "3" = "1.7cm", "4" = "1.4cm", "5" = "1.8cm", "6" = "1.8cm", "7" = "1.4cm"),
+    font_size = 9,
+    sumber = "Hasil pengolahan penulis dari lembar \\textit{Field Observation Data} dataset Excel \\textit{Lawson Binus Syahdan} (Zenodo Record 18159579, \\texttt{CC-BY-4.0})."
   )
 }
 ```
@@ -655,15 +703,16 @@ if (file.exists(path_profil_csv)) {
       align    = c("l", "r", "r", "r", "r"),
       caption  = fmt_cap("Profil Kedatangan dan Akumulasi Waktu Tunggu per Jam (*Lawson Binus Syahdan*)")
     ),
-    lebar_kolom = c("1" = "2.9cm", "2" = "2.0cm", "3" = "2.5cm", "4" = "2.4cm", "5" = "2.1cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "3.6cm", "2" = "2.2cm", "3" = "2.8cm", "4" = "2.7cm", "5" = "2.6cm"),
+    font_size = 9.5,
+    sumber = "Pengolahan penulis (\\path{01_validasi_antrean.ipynb}, \\path{profil_jam_sibuk_lawson.csv}) dari dataset \\textit{Lawson Binus Syahdan} (Zenodo Record 18159579, \\texttt{CC-BY-4.0})."
   )
 } else {
   cat("*File profil jam sibuk Lawson belum tersedia di output/02_hasil_mandiri/bab3_antrean/.*\n")
 }
 ```
 
-```{r grafik-lawson-validasi, out.width="95%", fig.align="center", fig.cap=fmt_cap("Waktu Tunggu Empiris Melonjak saat Jam Sibuk 13.00--14.59 Jauh Melampaui Model Kasir Terisolasi (*Lawson Binus Syahdan*)")}
+```{r grafik-lawson-validasi, out.width="95%", fig.align="center", fig.cap=fmt_cap("Waktu Tunggu Empiris Melonjak saat Jam Sibuk 13.00--14.59 Jauh Melampaui Model Kasir Terisolasi (*Lawson Binus Syahdan*)"), sumber_fig="Hasil pengolahan penulis (\\path{01_validasi_antrean.ipynb}, \\path{grafik_validasi_antrean_lawson.png}) dari dataset \\textit{Lawson Binus Syahdan} (Zenodo Record 18159579, \\texttt{CC-BY-4.0})."}
 path_lawson_png <- "output/02_hasil_mandiri/bab3_antrean/grafik_validasi_antrean_lawson.png"
 if (file.exists(path_lawson_png)) {
   include_graphics(path_lawson_png)
@@ -703,8 +752,9 @@ if (file.exists(path_whatif_csv)) {
       align    = c("l", "l", "r", "r", "r", "r", "r", "r", "r"),
       caption  = fmt_cap("Hasil *What-If* Lonjakan Kedatangan +50% dan +100% pada Kasir *Payment* Terisolasi (Batas Bawah)")
     ),
-    lebar_kolom = c("1" = "1.9cm", "2" = "1.4cm", "3" = "1.15cm", "4" = "0.85cm", "5" = "0.85cm", "6" = "1.0cm", "7" = "1.0cm", "8" = "1.1cm", "9" = "1.1cm"),
-    font_size = 8.5
+    lebar_kolom = c("1" = "2.2cm", "2" = "1.8cm", "3" = "1.35cm", "4" = "1.05cm", "5" = "1.05cm", "6" = "1.25cm", "7" = "1.20cm", "8" = "1.25cm", "9" = "1.25cm"),
+    font_size = 9,
+    sumber = "Pengolahan penulis (\\path{01_validasi_antrean.ipynb}, \\path{whatif_antrean_lawson.csv}) dari dataset \\textit{Lawson Binus Syahdan} (Zenodo Record 18159579, \\texttt{CC-BY-4.0})."
   )
 } else {
   cat("*File hasil what-if Lawson belum tersedia di output/02_hasil_mandiri/bab3_antrean/.*\n")
@@ -759,8 +809,9 @@ rapikan_tabel(
     align    = c("l", "l", "r", "r", "l", "r", "r", "r"),
     caption  = fmt_cap("Uji Sensitivitas *What-If* Kapasitas Gabungan Paralel Penuh (22,84 Pel/Jam) dan Kontrol M/G/1")
   ),
-  lebar_kolom = c("1" = "1.9cm", "2" = "2.0cm", "3" = "1.15cm", "4" = "0.95cm", "5" = "1.35cm", "6" = "1.0cm", "7" = "1.15cm", "8" = "1.15cm"),
-  font_size = 8.5
+  lebar_kolom = c("1" = "2.3cm", "2" = "2.4cm", "3" = "1.35cm", "4" = "1.15cm", "5" = "1.70cm", "6" = "1.20cm", "7" = "1.40cm", "8" = "1.40cm"),
+  font_size = 9,
+  sumber = "Hasil perhitungan penulis di R/Python dari gabungan beban layanan Excel \\textit{Lawson Binus Syahdan} (Zenodo Record 18159579, \\texttt{CC-BY-4.0})."
 )
 ```
 
@@ -799,14 +850,15 @@ rapikan_tabel(
     align    = c("l", "r", "r", "r", "r", "r", "r", "r", "r"),
     caption  = fmt_cap("Uji Sensitivitas *What-If* Pemisahan Peran Berangkai (*Tandem*: 1 Kasir *Payment* ke 1 Staf *Meals+Coffee*; Hampiran Masukan Poisson)")
   ),
-  lebar_kolom = c("1" = "1.8cm", "2" = "1.1cm", "3" = "0.90cm", "4" = "1.0cm", "5" = "0.90cm", "6" = "1.15cm", "7" = "1.15cm", "8" = "1.15cm", "9" = "1.15cm"),
-  font_size = 8.5
+  lebar_kolom = c("1" = "2.1cm", "2" = "1.25cm", "3" = "1.10cm", "4" = "1.20cm", "5" = "1.10cm", "6" = "1.35cm", "7" = "1.35cm", "8" = "1.40cm", "9" = "1.40cm"),
+  font_size = 9,
+  sumber = "Hasil perhitungan penulis di R/Python dengan hampiran dekomposisi Jackson/M/G/1 dari dataset \\textit{Lawson Binus Syahdan} (Zenodo Record 18159579, \\texttt{CC-BY-4.0})."
 )
 ```
 
 *Catatan Tabel 10:* Kolom `Wq M+C M/G/1` memakai $CV_{MC} = 1{,}0749$ (Tabel 6) dengan hampiran dekomposisi masukan Poisson, mengingat waktu layanan *Payment* secara empiris menolak Eksponensial ($p = 0{,}0009$). Nilai total tunggu berangkai (204,2390 hingga 219,8676 menit pada skenario 2,0x) merupakan batas asimtotik *steady-state* di dekat singularitas $\rho = 99{,}26\%$, bukan prediksi antrean fisik jendela 5 jam.
 
-```{r grafik-lawson-whatif, out.width="95%", fig.align="center", fig.cap=fmt_cap("Batas Bawah Skenario *What-If* Kasir *Payment* Terisolasi; Bandingkan dengan Beban Gabungan dan *Tandem* pada Tabel 9--10")}
+```{r grafik-lawson-whatif, out.width="95%", fig.align="center", fig.cap=fmt_cap("Batas Bawah Skenario *What-If* Kasir *Payment* Terisolasi; Bandingkan dengan Beban Gabungan dan *Tandem* pada Tabel 9--10"), sumber_fig="Hasil pengolahan penulis (\\path{01_validasi_antrean.ipynb}, \\path{grafik_whatif_antrean_lawson.png}) dari dataset \\textit{Lawson Binus Syahdan} (Zenodo Record 18159579, \\texttt{CC-BY-4.0})."}
 path_wi_png <- "output/02_hasil_mandiri/bab3_antrean/grafik_whatif_antrean_lawson.png"
 if (file.exists(path_wi_png)) {
   include_graphics(path_wi_png)
@@ -835,7 +887,10 @@ if (file.exists(path_input_rute_pdf)) {
       booktabs = TRUE,
       align    = c("c", "c", "r", "l"),
       caption  = fmt_cap("Bobot Jarak Jaringan Dua Arah Dataset Dasar (Simpul A ke F)")
-    )
+    ),
+    lebar_kolom = c("1" = "2.2cm", "2" = "2.2cm", "3" = "3.0cm", "4" = "4.2cm"),
+    font_size = 9.5,
+    sumber = "Dataset dasar soal studi kasus (\\path{data/01_dataset_pdf/bab4_shortest_path/jarak_rute_pdf.csv})."
   )
 } else {
   cat("*File input jarak rute PDF belum tersedia di data/01_dataset_pdf/bab4_shortest_path/.*\n")
@@ -860,8 +915,9 @@ if (file.exists(path_iterasi_csv)) {
       booktabs = TRUE,
       caption  = fmt_cap("Proses Iterasi Algoritma Dijkstra dari A ke F (inf = tak hingga)")
     ),
-    lebar_kolom = c("1" = "0.6cm", "2" = "0.7cm", "3" = "0.7cm", "4" = "1.7cm", "5" = "0.55cm", "6" = "0.55cm", "7" = "0.55cm", "8" = "0.55cm", "9" = "0.55cm", "10" = "0.55cm", "11" = "2.5cm"),
-    font_size = 8.5
+    lebar_kolom = c("1" = "0.70cm", "2" = "0.85cm", "3" = "0.85cm", "4" = "2.10cm", "5" = "0.65cm", "6" = "0.65cm", "7" = "0.65cm", "8" = "0.65cm", "9" = "0.65cm", "10" = "0.65cm", "11" = "3.40cm"),
+    font_size = 9,
+    sumber = "Hasil pengolahan penulis dari \\path{jarak_rute_pdf.csv} (\\path{output/01_hasil_pdf/iterasi_dijkstra_pdf.csv})."
   )
 } else {
   cat("*File iterasi Dijkstra belum tersedia di output/01_hasil_pdf/.*\n")
@@ -887,15 +943,16 @@ if (file.exists(path_rute_csv)) {
       align    = c("l", "l", "r", "r", "r", "l"),
       caption  = fmt_cap("Perbandingan Rute Terpendek Optimal (13 km, 4 Segmen) dengan Rute Alternatif")
     ),
-    lebar_kolom = c("1" = "2.5cm", "2" = "2.3cm", "3" = "1.1cm", "4" = "1.1cm", "5" = "1.1cm", "6" = "3.4cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "2.9cm", "2" = "2.8cm", "3" = "1.3cm", "4" = "1.4cm", "5" = "1.4cm", "6" = "3.9cm"),
+    font_size = 9.5,
+    sumber = "Hasil pengolahan penulis dari \\path{jarak_rute_pdf.csv} (\\path{output/01_hasil_pdf/perbandingan_rute_pdf.csv})."
   )
 } else {
   cat("*File perbandingan rute belum tersedia di output/01_hasil_pdf/.*\n")
 }
 ```
 
-```{r grafik-shortest-path, out.width="95%", fig.align="center", fig.cap=fmt_cap("Jaringan Distribusi dan Rute Terpendek Dijkstra 13 km Melalui Empat Segmen (A ke F)")}
+```{r grafik-shortest-path, out.width="95%", fig.align="center", fig.cap=fmt_cap("Jaringan Distribusi dan Rute Terpendek Dijkstra 13 km Melalui Empat Segmen (A ke F)"), sumber_fig="Hasil pengolahan penulis dari \\path{jarak_rute_pdf.csv} (\\path{output/01_hasil_pdf/jaringan_shortest_path_pdf.png})."}
 path_sp_png <- "output/01_hasil_pdf/jaringan_shortest_path_pdf.png"
 if (file.exists(path_sp_png)) {
   include_graphics(path_sp_png)
@@ -906,7 +963,7 @@ Rute pembanding pada Tabel 13 dan Gambar 4 menguji rute transit awal (`A - C - B
 
 ## B. Validasi Mandiri & Analisis *What-If* — Rute Nyata OpenStreetMap (via OSMnx)
 
-**Keterangan Sumber Data & Penyederhanaan Graf:** Jaringan jalan nyata berasal dari data sekunder terbuka OSM (`network_type = "drive"`, *snapshot* 22 Desember 2026) yang diekstrak melalui `osmnx` (Boeing, 2017; Boeing, 2025) dan `networkx` (Hagberg dkk., 2008) pada \path{src/validasi_mandiri/02_validasi_shortest_path.ipynb}. Berkas \path{data/02_data_mandiri/bab4_shortest_path/jarak_rute.csv} memuat 5.895 simpul dan 15.119 baris ruas *MultiDiGraph*. Baris tersebut mencakup 18 *self-loop* antarsimpul identik pada 9 pasangan berulang dan 15.101 ruas antarsimpul berbeda. Penyederhanaan 71 sisi paralel sejati menyisakan 15.030 ruas unik, sedangkan `G_sp` di notebook mencatat 15.039 ruas karena menyimpan 9 *self-loop* tersebut di memori. Titik asal dipetakan lewat Nominatim pada `Jalan Bintang Raya, Bekasi` (koordinat -6,2145; 107,0042, simpul `7702090877`) menuju Stasiun Bekasi (koordinat -6,2362; 106,9987, simpul `3469731315`) (OpenStreetMap contributors, 2026; OpenStreetMap Foundation & Nominatim contributors, 2026).
+**Keterangan Sumber Data & Penyederhanaan Graf:** Jaringan jalan nyata berasal dari data sekunder terbuka OSM (`network_type = "drive"`, radius 2.400 m dari titik tengah `(-6.22530435, 107.00134385)`) yang penggunaannya telah dikonfirmasi dan disetujui dosen pengampu, diekstrak melalui `osmnx` (Boeing, 2017; Boeing, 2025) dan `networkx` (Hagberg dkk., 2008) pada \path{src/validasi_mandiri/02_validasi_shortest_path.ipynb}. Graf dibekukan secara lokal pada \path{data/02_data_mandiri/osm_bekasi_drive.graphml} menggunakan server Overpass `https://maps.mail.ru/osm/tools/overpass/api` dengan filter waktu `[date:"2026-12-23T09:54:25Z"]` (*timestamp* basis data `2026-12-23T10:31:21Z`, 23 Desember 2026). Berkas \path{data/02_data_mandiri/bab4_shortest_path/jarak_rute.csv} memuat 5.914 simpul dan 15.163 baris ruas *MultiDiGraph*. Baris tersebut mencakup 18 *self-loop* antarsimpul identik pada 9 pasangan berulang dan 15.145 baris non-*self-loop* pada 15.074 pasangan unik. Penyederhanaan 71 sisi paralel sejati menyisakan 15.074 pasangan unik, sedangkan `G_sp` di notebook mencatat 15.083 ruas berarah karena menyimpan 9 pasangan *self-loop* tersebut di memori. Titik asal dipetakan pada `Jalan Bintang Raya, Bekasi` (koordinat -6,2144; 107,0039, simpul `7702090877`) menuju Stasiun Bekasi (koordinat -6,2362; 106,9987, simpul `3469731315`) (OpenStreetMap contributors, 2026; OpenStreetMap Foundation & Nominatim contributors, 2026).
 
 Ringkasan perbandingan jarak disajikan pada Tabel 14, rincian koridor dasar pada Tabel 15, dan rincian pengalihan *what-if* pada Tabel 16. Selanjutnya, Tabel 17 dan Tabel 18 memuat uji sensitivitas kecepatan serta penutupan koridor, sebelum peta disajikan pada Gambar 5.
 
@@ -932,8 +989,9 @@ if (file.exists(path_sp_bekasi)) {
       align    = c("l", "r", "r", "r", "r", "r"),
       caption  = fmt_cap("Perbandingan Rute Terpendek Dijkstra *Baseline* (3,1655 km) vs *What-If* (+14,55%)")
     ),
-    lebar_kolom = c("1" = "4.5cm", "2" = "1.1cm", "3" = "1.2cm", "4" = "1.5cm", "5" = "1.5cm", "6" = "1.5cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "5.2cm", "2" = "1.3cm", "3" = "1.4cm", "4" = "1.8cm", "5" = "1.8cm", "6" = "1.8cm"),
+    font_size = 9.5,
+    sumber = "Pengolahan penulis (\\path{02_validasi_shortest_path.ipynb}, \\path{hasil_shortest_path_bekasi.csv}) dari graf jalan OpenStreetMap Bekasi via \\texttt{osmnx} (lisensi ODbL)."
   )
 } else {
   cat("*File hasil shortest path Bekasi belum tersedia di output/02_hasil_mandiri/bab4_shortest_path/.*\n")
@@ -979,8 +1037,9 @@ if (file.exists(path_koridor_csv)) {
       align     = c("l", "l", "r", "r", "r"),
       caption   = fmt_cap("Rincian Koridor Jalan Rute Terpendek Optimal *Baseline* (OpenStreetMap)")
     ),
-    lebar_kolom = c("1" = "4.4cm", "2" = "2.0cm", "3" = "1.2cm", "4" = "1.7cm", "5" = "1.9cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "5.4cm", "2" = "2.3cm", "3" = "1.5cm", "4" = "2.1cm", "5" = "2.3cm"),
+    font_size = 9.5,
+    sumber = "Pengolahan penulis (\\path{rincian_koridor_shortest_path_bekasi.csv} dan \\path{jarak_rute.csv}) dari graf jalan OpenStreetMap Bekasi via \\texttt{osmnx} (lisensi ODbL)."
   )
 } else {
   cat("*File rincian koridor rute belum tersedia di output/02_hasil_mandiri/bab4_shortest_path/.*\n")
@@ -1006,8 +1065,9 @@ if (file.exists(path_koridor_csv)) {
       align     = c("l", "l", "r", "r", "r"),
       caption   = fmt_cap("Rincian Koridor Jalan Rute Pengalihan *What-If* Penutupan Satu Segmen (OpenStreetMap)")
     ),
-    lebar_kolom = c("1" = "4.4cm", "2" = "2.0cm", "3" = "1.2cm", "4" = "1.7cm", "5" = "1.9cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "5.4cm", "2" = "2.3cm", "3" = "1.5cm", "4" = "2.1cm", "5" = "2.3cm"),
+    font_size = 9.5,
+    sumber = "Pengolahan penulis (\\path{rincian_koridor_shortest_path_bekasi.csv} dan \\path{jarak_rute.csv}) dari graf jalan OpenStreetMap Bekasi via \\texttt{osmnx} (lisensi ODbL)."
   )
 } else {
   cat("*File rincian koridor rute what-if belum tersedia di output/02_hasil_mandiri/bab4_shortest_path/.*\n")
@@ -1051,8 +1111,9 @@ rapikan_tabel(
     align    = c("l", "r", "r", "l"),
     caption  = fmt_cap("Asumsi Kecepatan Teknis per Kelas Jalan untuk Uji Sensitivitas Waktu Tempuh (*maxspeed* Tidak Diekstrak)")
   ),
-  lebar_kolom = c("1" = "3.3cm", "2" = "1.8cm", "3" = "1.8cm", "4" = "5.3cm"),
-  font_size = 9
+  lebar_kolom = c("1" = "3.6cm", "2" = "2.2cm", "3" = "2.2cm", "4" = "6.2cm"),
+  font_size = 9.5,
+  sumber = "Asumsi kecepatan teknis penulis per kelas jalan OpenStreetMap untuk uji sensitivitas waktu tempuh (\\texttt{maxspeed} tidak diekstrak)."
 )
 ```
 
@@ -1070,12 +1131,12 @@ df_sp_sens <- data.frame(
   ),
   Hasil_Utama = c(
     "35 simpul identik; 3,1655 km; estimasi bebas sinyal 6,88 menit",
-    "Rute bergeser via Jl. Sawah Inda dan Jl. Pintu Air Raya; 3,3336 km; waktu tempuh 12,78 menit",
+    "Rute bergeser via Jl. Sawah Inda--Jl. Pintu Air Raya; 3,3336 km; waktu tempuh 12,78 menit",
     "Rute bergeser via Jl. Pintu Air Raya; 3,2302 km; waktu tempuh 11,47 menit",
-    "42 simpul; 3,6259 km (+0,4604 km atau +14,55%)",
-    "Rute memutar jauh; 5,7391 km (+2,5736 km atau +81,30%)",
-    "Rute dialihkan; 3,8078 km (+0,6423 km atau +20,29%)",
-    "Masih terhubung lewat Jalan Pintu Air Raya; 3,3282 km (+0,1627 km atau +5,14%)",
+    "42 simpul (2.693 iterasi); 3,6259 km (+0,4604 km atau +14,55%)",
+    "Dialihkan via Jl. Marinir Raya--Jl. Bhakti Jaya Raya--Jl. Raya Rawa Bugel; 5,7391 km (+2,5736 km atau +81,30%)",
+    "Dialihkan via Jl. Bulevar Ahmad Yani--Jl. Pangeran Jayakarta; 3,8078 km (+0,6423 km atau +20,29%)",
+    "Dialihkan via Jl. Sawah Inda--Jl. Pintu Air Raya; 3,3282 km (+0,1627 km atau +5,14%)",
     "Terputus total (tak ada lintasan layak ke simpul tujuan 3469731315)"
   )
 )
@@ -1086,19 +1147,20 @@ rapikan_tabel(
     booktabs = TRUE,
     caption  = fmt_cap("Uji Sensitivitas *Shortest Path* terhadap Impedansi Waktu, Kemacetan Selektif/Proporsional, dan Penutupan Koridor Penuh")
   ),
-  lebar_kolom = c("1" = "5.8cm", "2" = "6.8cm"),
-  font_size = 9.5
+  lebar_kolom = c("1" = "6.3cm", "2" = "8.6cm"),
+  font_size = 9.5,
+  sumber = "Hasil komputasi sensitivitas penulis pada \\path{jarak_rute.csv} OpenStreetMap Bekasi via \\texttt{osmnx} dan \\texttt{networkx} (lisensi ODbL)."
 )
 ```
 
-```{r peta-osm-shortest-path, out.width="90%", fig.align="center", fig.cap=fmt_cap("Rute Terpendek Dijkstra 3,1655 km dan Pengalihan *What-If* +14,55% akibat Penutupan Satu Segmen (OpenStreetMap)")}
+```{r peta-osm-shortest-path, out.width="95%", fig.align="center", fig.cap=fmt_cap("Tampilan 2x2 Validasi *Shortest Path* Dijkstra (Basemap Esri.WorldTopoMap): Peta Utama beserta 3 Rute Alternatif Penuh, Panel *Zoom-In* Penutupan Ruas 455,8 m Jl. K.H. Muchtar Tabrani, dan Legenda Terpisah"), sumber_fig="Pengolahan penulis (\\path{02_validasi_shortest_path.ipynb}, \\path{peta_shortest_path.png}) menggunakan graf jalan OpenStreetMap via \\texttt{osmnx} (lisensi ODbL) dan basemap \\texttt{Esri.WorldTopoMap}."}
 path_peta_sp <- "output/02_hasil_mandiri/bab4_shortest_path/peta_shortest_path.png"
 if (file.exists(path_peta_sp)) {
   include_graphics(path_peta_sp)
 }
 ```
 
-Pada kondisi dasar (*baseline*), rute terpendek menempuh **3,1655 km** (35 simpul). Skenario *what-if* di \path{02_validasi_shortest_path.ipynb} hanya menutup **satu segmen sepanjang 455,8 m** dari 14 segmen koridor `Jl. Kyai Haji Muchtar Tabrani` (1,4727 km), sehingga rute pengalihan (3,6259 km, +14,55%) masih memakai 9 segmen hulu koridor yang sama (0,8716 km atau ~60% panjangnya). Bila seluruh 58 ruas dua arah koridor tersebut ditutup (Tabel 18), jarak tempuh melambung menjadi **5,7391 km** (+81,30%). Penutupan ruas bernama persis `Jalan Pintu Air` hanya menaikkan jarak 5,14% karena arus melewati `Jalan Pintu Air Raya` menuju simpul gerbang `5521643584`. Ketika kedua nama ruas itu ditutup bersamaan, akses ke Stasiun Bekasi terputus total.
+Pada kondisi dasar (*baseline*), rute terpendek menempuh **3,1655 km** (35 simpul, 2.418 iterasi Dijkstra). Visualisasi 2x2 pada **Gambar 5** memadukan peta lengkap seluruh koridor beserta tiga rute alternatif penuh (kiri), panel *zoom-in* ruas 455,8 m `Jl. K.H. Muchtar Tabrani` yang ditutup (kanan atas), dan kotak legenda terpisah di kanan bawah dengan latar `Esri.WorldTopoMap` bebas *watermark* (menggantikan `CartoDB.Positron` yang kini mewajibkan *API key* dan `tile.openstreetmap.org` yang mengembalikan galat `403 Access blocked` terhadap *User-Agent* bawaan `contextily`). Skenario *what-if* di \path{02_validasi_shortest_path.ipynb} (42 simpul, 2.693 iterasi) hanya menutup **satu segmen sepanjang 455,8 m** dari 14 segmen koridor `Jl. Kyai Haji Muchtar Tabrani` (1,4727 km), sehingga rute pengalihan (3,6259 km, +14,55%) masih memakai 9 segmen hulu koridor yang sama (0,8716 km atau ~60% panjangnya). Bila seluruh 58 ruas dua arah koridor tersebut ditutup (Tabel 18), rute dialihkan lewat `Jl. Marinir Raya`--`Jl. Bhakti Jaya Raya`--`Jl. Raya Rawa Bugel` sepanjang **5,7391 km** (+81,30%). Penutupan koridor `Jl. Bulevar Selatan` (14 ruas) mengalihkan rute via `Jl. Bulevar Ahmad Yani`--`Jl. Pangeran Jayakarta` menjadi **3,8078 km** (+20,29%). Sementara itu, penutupan ruas bernama persis `Jalan Pintu Air` (10 ruas) hanya menaikkan jarak 5,14% menjadi **3,3282 km** karena arus beralih lewat `Jl. Sawah Inda`--`Jl. Pintu Air Raya` menuju simpul gerbang `5521643584`. Ketika kedua nama ruas itu (22 ruas) ditutup bersamaan, akses ke Stasiun Bekasi terputus total.
 
 Pada pembobotan waktu tempuh bebas sinyal (Tabel 17), jumlah waktu di seluruh delapan blok ruas persis menyamai 6,88 menit tanpa perubahan urutan 35 simpul. Ketika kecepatan kolektor diturunkan (baik secara selektif maupun proporsional tanpa inversi kecepatan lingkungan), Dijkstra sama-sama meninggalkan ujung hilir `Jalan Pintu Air` menuju `Jalan Pintu Air Raya` (waktu tempuh 12,78 atau 11,47 menit). Karena faktor perlintasan rel, tundaan simpang APILL, dan batas tonase truk belum dimodelkan, jarak geometris terpendek belum menjamin efisiensi bahan bakar maupun waktu siklus nyata.
 
@@ -1123,7 +1185,10 @@ if (file.exists(path_input_kap_pdf)) {
       booktabs = TRUE,
       align    = c("c", "c", "r", "l"),
       caption  = fmt_cap("Kapasitas Awal Jalur Distribusi Berarah Dataset Dasar (Simpul S ke T)")
-    )
+    ),
+    lebar_kolom = c("1" = "2.2cm", "2" = "2.2cm", "3" = "3.4cm", "4" = "3.8cm"),
+    font_size = 9.5,
+    sumber = "Dataset dasar soal studi kasus (\\path{data/01_dataset_pdf/bab5_max_flow/kapasitas_aliran_pdf.csv})."
   )
 } else {
   cat("*File input kapasitas PDF belum tersedia di data/01_dataset_pdf/bab5_max_flow/.*\n")
@@ -1160,8 +1225,9 @@ if (file.exists(path_aug_csv)) {
       align    = c("r", "l", "r", "r"),
       caption  = fmt_cap("Riwayat Lima *Augmenting Path* Edmonds-Karp hingga Kapasitas Maksimum 18 Unit/Hari")
     ),
-    lebar_kolom = c("1" = "1.4cm", "2" = "4.8cm", "3" = "3.0cm", "4" = "3.0cm"),
-    font_size = 10
+    lebar_kolom = c("1" = "1.6cm", "2" = "5.8cm", "3" = "3.3cm", "4" = "3.3cm"),
+    font_size = 10,
+    sumber = "Hasil pengolahan penulis dari \\path{kapasitas_aliran_pdf.csv} (\\path{output/01_hasil_pdf/augmenting_path_pdf.csv})."
   )
 } else {
   cat("*File augmenting path belum tersedia di output/01_hasil_pdf/.*\n")
@@ -1191,15 +1257,16 @@ if (file.exists(path_res_csv)) {
       align    = c("l", "r", "r", "r", "r", "l"),
       caption  = fmt_cap("Kapasitas Awal, Aliran Terpakai, Residual, dan Identifikasi *Bottleneck* (Dataset Dasar)")
     ),
-    lebar_kolom = c("1" = "1.4cm", "2" = "1.6cm", "3" = "1.6cm", "4" = "1.7cm", "5" = "1.3cm", "6" = "3.9cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "1.8cm", "2" = "2.0cm", "3" = "1.9cm", "4" = "2.0cm", "5" = "1.6cm", "6" = "4.4cm"),
+    font_size = 9.5,
+    sumber = "Hasil pengolahan penulis dari \\path{kapasitas_aliran_pdf.csv} (\\path{output/01_hasil_pdf/kapasitas_residual_pdf.csv})."
   )
 } else {
   cat("*File kapasitas residual belum tersedia di output/01_hasil_pdf/.*\n")
 }
 ```
 
-```{r grafik-max-flow, out.width="95%", fig.align="center", fig.cap=fmt_cap("Jaringan Aliran Maksimum 18 Unit/Hari dengan *Minimum Cut* pada Ruas Keluar S -> A dan S -> B")}
+```{r grafik-max-flow, out.width="95%", fig.align="center", fig.cap=fmt_cap("Jaringan Aliran Maksimum 18 Unit/Hari dengan *Minimum Cut* pada Ruas Keluar S -> A dan S -> B"), sumber_fig="Hasil pengolahan penulis dari \\path{kapasitas_aliran_pdf.csv} (\\path{output/01_hasil_pdf/jaringan_max_flow_pdf.png})."}
 path_mf_png <- "output/01_hasil_pdf/jaringan_max_flow_pdf.png"
 if (file.exists(path_mf_png)) {
   include_graphics(path_mf_png)
@@ -1210,9 +1277,9 @@ Berdasarkan Gambar 6 dan Tabel 21, *bottleneck* utama adalah dua ruas keluar gud
 
 ## B. Validasi Mandiri & Analisis *What-If* — Jaringan Kapasitas OpenStreetMap (via OSMnx)
 
-**Keterangan Sumber Data & Keterbatasan Atribut:** Jaringan berarah pada subbab ini bersumber dari OSM (*snapshot* 22 Desember 2026, `network_type = "drive"`, Boeing, 2017; Boeing, 2025; OpenStreetMap contributors, 2026) melalui \path{src/validasi_mandiri/03_validasi_max_flow.ipynb} dan \path{data/02_data_mandiri/bab5_max_flow/kapasitas_rute.csv}. Penyederhanaan graf menggabungkan 15.119 baris ke dalam 15.039 ruas unik (5.895 simpul) dengan menjumlahkan kapasitas 80 sisi berlebih. Terdapat tiga keterbatasan struktural pemodelan yang perlu diungkap sebelum menafsirkan angka hasil.
+**Keterangan Sumber Data & Keterbatasan Atribut:** Jaringan berarah pada subbab ini bersumber dari *snapshot* statis beku OSM (\path{data/02_data_mandiri/osm_bekasi_drive.graphml}, filter `[date:"2026-12-23T09:54:25Z"]`, *timestamp* basis data `2026-12-23T10:31:21Z`, `network_type = "drive"`, Boeing, 2017; Boeing, 2025; OpenStreetMap contributors, 2026) yang penggunaannya telah disetujui dosen pengampu, diolah melalui \path{src/validasi_mandiri/03_validasi_max_flow.ipynb} dan \path{data/02_data_mandiri/bab5_max_flow/kapasitas_rute.csv}. Penyederhanaan graf menggabungkan 15.163 baris ke dalam 15.083 ruas berarah unik (5.914 simpul) dengan menjumlahkan kapasitas 80 sisi berlebih. Terdapat tiga keterbatasan struktural pemodelan yang perlu diungkap sebelum menafsirkan angka hasil.
 
-Pertama, dari 15.119 ruas, hanya 1.183 ruas (7,8%) yang memiliki tag `lanes` asli OSM, sedangkan 13.936 ruas (92,2%) memakai nilai bawaan Tabel 1. Pada kelas `living_street` (3.532 ruas), hanya 32 ruas bertag asli OSM---termasuk segmen akhir `5521643584 -> 3469731315` bertag `lanes` = 1---sedangkan 3.500 ruas memakai bawaan. Kedua, terkait penggandaan arah dan *busway*, terdapat 672 baris dua arah berlajur dua ke atas (640 ruas bertag `lanes` OSM dan 32 bawaan). Karena atribut `lanes` OSM menyatakan total lajur kedua arah, skrip mengalikan jumlah penuh ke tiap arah serta memberi satu ruas `busway` kapasitas 400 kend/jam alih-alih nol. Ketiga, **kuncian derajat masuk tunggal** (*in-degree* = 1 pada Stasiun Bekasi `3469731315`) memaksa Edmonds-Karp berhenti pada satu *augmenting path* (Tabel 22--23), sehingga pemangkasan -50% otomatis memotong hasil akhir ke 125 kend/jam.
+Pertama, dari 15.163 baris, hanya 1.182 ruas (7,80%) yang memiliki tag `lanes` asli OSM, sedangkan 13.981 ruas (92,20%) memakai nilai bawaan Tabel 1. Pada kelas `living_street` (3.566 ruas), hanya 32 ruas bertag asli OSM---termasuk segmen akhir `5521643584 -> 3469731315` bertag `lanes` = 1---sedangkan 3.534 ruas memakai bawaan. Kedua, terkait penggandaan arah dan *busway*, terdapat 672 baris dua arah berlajur dua ke atas (640 ruas bertag `lanes` OSM dan 32 bawaan). Karena atribut `lanes` OSM menyatakan total lajur kedua arah, skrip mengalikan jumlah penuh ke tiap arah serta memberi satu ruas `busway` kapasitas 400 kend/jam alih-alih nol. Ketiga, **kuncian derajat masuk tunggal** (*in-degree* = 1 pada Stasiun Bekasi `3469731315`) memaksa Edmonds-Karp berhenti pada satu *augmenting path* (Tabel 22--23), sehingga pemangkasan -50% otomatis memotong hasil akhir ke 125 kend/jam.
 
 Ringkasan aliran dan riwayat lintasan disajikan pada Tabel 22 serta Tabel 23, sedangkan rincian berurutan 33 segmen jalur aktif dirangkum pada Tabel 24. Selanjutnya, uji sensitivitas asumsi dua arah, APILL, dan *multi-sink* dirangkum pada Tabel 25 bersama peta visualisasi pada Gambar 7.
 
@@ -1239,8 +1306,9 @@ if (file.exists(path_mf_bekasi)) {
       align    = c("l", "r", "r", "r", "r", "r"),
       caption  = fmt_cap("Hasil *Maximum Flow* Edmonds-Karp *Baseline* (250 kend/jam) vs *What-If* -50% (OpenStreetMap Bekasi)")
     ),
-    lebar_kolom = c("1" = "4.0cm", "2" = "1.6cm", "3" = "1.3cm", "4" = "1.7cm", "5" = "1.5cm", "6" = "1.2cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "4.6cm", "2" = "2.0cm", "3" = "1.5cm", "4" = "2.0cm", "5" = "1.8cm", "6" = "1.6cm"),
+    font_size = 9.5,
+    sumber = "Pengolahan penulis (\\path{03_validasi_max_flow.ipynb}, \\path{hasil_max_flow_bekasi.csv}) dari graf OpenStreetMap Bekasi via \\texttt{osmnx} dan asumsi Tabel 1."
   )
 } else {
   cat("*File hasil maximum flow Bekasi belum tersedia di output/02_hasil_mandiri/bab5_max_flow/.*\n")
@@ -1266,8 +1334,9 @@ if (file.exists(path_aug_bekasi)) {
       align    = c("r", "r", "l", "r", "r", "l"),
       caption  = fmt_cap("Ringkasan *Augmenting Path* Edmonds-Karp pada Jaringan Jalan OpenStreetMap Bekasi")
     ),
-    lebar_kolom = c("1" = "0.8cm", "2" = "1.2cm", "3" = "4.3cm", "4" = "1.6cm", "5" = "1.7cm", "6" = "1.8cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "1.0cm", "2" = "1.4cm", "3" = "5.0cm", "4" = "2.0cm", "5" = "2.1cm", "6" = "2.1cm"),
+    font_size = 9.5,
+    sumber = "Pengolahan penulis (\\path{03_validasi_max_flow.ipynb}, \\path{augmenting_path_bekasi.csv}) dari graf OpenStreetMap Bekasi via \\texttt{osmnx}."
   )
 } else {
   cat("*File augmenting path Bekasi belum tersedia di output/02_hasil_mandiri/bab5_max_flow/.*\n")
@@ -1332,8 +1401,9 @@ if (file.exists(path_bn_csv)) {
       align     = c("r", "l", "l", "r", "r", "r", "r", "r", "l"),
       caption   = fmt_cap("Urutan Berantai 33 Segmen Aliran Aktif dari Asal ke Tujuan dan *Bottleneck* (OpenStreetMap Bekasi; Laju dalam kend/jam)")
     ),
-    lebar_kolom = c("1" = "0.65cm", "2" = "2.15cm", "3" = "1.90cm", "4" = "0.70cm", "5" = "0.95cm", "6" = "0.95cm", "7" = "0.95cm", "8" = "0.95cm", "9" = "1.45cm"),
-    font_size = 8.5
+    lebar_kolom = c("1" = "0.75cm", "2" = "2.70cm", "3" = "2.10cm", "4" = "0.85cm", "5" = "1.10cm", "6" = "1.15cm", "7" = "1.15cm", "8" = "1.15cm", "9" = "1.85cm"),
+    font_size = 9,
+    sumber = "Pengolahan penulis (\\path{bottleneck_max_flow_bekasi.csv}) dari graf OpenStreetMap Bekasi via \\texttt{osmnx} (lisensi ODbL)."
   )
 } else {
   cat("*File rincian bottleneck belum tersedia di output/02_hasil_mandiri/bab5_max_flow/.*\n")
@@ -1370,14 +1440,15 @@ rapikan_tabel(
     align    = c("l", "r", "r", "r", "r", "r"),
     caption  = fmt_cap("Uji Sensitivitas *Maximum Flow* (kend/jam): Interaksi Koreksi Dua Arah, Diskon Tambahan, APILL, dan *Multi-Sink*")
   ),
-  lebar_kolom = c("1" = "4.1cm", "2" = "1.35cm", "3" = "1.35cm", "4" = "1.35cm", "5" = "1.50cm", "6" = "1.55cm"),
-  font_size = 9
+  lebar_kolom = c("1" = "5.1cm", "2" = "1.60cm", "3" = "1.60cm", "4" = "1.60cm", "5" = "1.80cm", "6" = "1.80cm"),
+  font_size = 9.5,
+  sumber = "Hasil komputasi sensitivitas penulis pada \\path{kapasitas_rute.csv} dan \\path{jarak_rute.csv} (OpenStreetMap via \\texttt{osmnx}, MKJI 1997, dan PKJI 2023)."
 )
 ```
 
 *Definisi pasangan simpul Tabel 25:* Huruf (a) menguji pasangan asal ke Stasiun Bekasi (`7702090877 -> 3469731315`), (b) ke gerbang pengumpan sebelum `living_street` (`7702090877 -> 5521643584`), dan (c) koridor kolektor-arteri (`10019434469 -> 5521643584`). Pasangan (d) menguji asal `7702090877` dan pasangan (e) menguji kolektor `10019434469` ke gabungan *multi-sink* tiga simpul arteri (`5521643584`, `3254707310`, `6316614675`).
 
-```{r peta-osm-max-flow, out.width="95%", fig.align="center", fig.cap=fmt_cap("Jaringan Aliran Aktif Terkunci di 250 kend/jam pada Akses *Living Street* Stasiun Bekasi dan Perbandingan *What-If* -50%")}
+```{r peta-osm-max-flow, out.width="96%", fig.align="center", fig.cap=fmt_cap("Tampilan 2x3 Validasi *Maximum Flow* Edmonds-Karp (Basemap Esri.WorldTopoMap): Jalur Paralel Pengumpan menuju Gerbang Arteri (800 kend/jam), Panel *Zoom-In* *Bottleneck* *Living Street* (250 menjadi 125 kend/jam), Legenda Terpisah, dan Grafik Perbandingan"), sumber_fig="Pengolahan penulis (\\path{03_validasi_max_flow.ipynb}, \\path{peta_max_flow.png}) menggunakan graf jalan OpenStreetMap via \\texttt{osmnx} (lisensi ODbL) dan basemap \\texttt{Esri.WorldTopoMap}."}
 path_peta_mf <- "output/02_hasil_mandiri/bab5_max_flow/peta_max_flow.png"
 if (file.exists(path_peta_mf)) {
   include_graphics(path_peta_mf)
@@ -1385,7 +1456,7 @@ if (file.exists(path_peta_mf)) {
 ```
 
 **Penelusuran Kapasitas Lengkap 33 Segmen Aliran Aktif & Uji Sensitivitas (Bagian I.4):**
-Dari \path{bottleneck_max_flow_bekasi.csv}, seluruh 33 segmen dari asal `7702090877` ke tujuan `3469731315` tersaji berurutan dalam sepuluh blok jalan pada Tabel 24 ($1 + 14 + 1 + 2 + 1 + 7 + 1 + 2 + 3 + 1 = 33$ ruas). `Teluk Pucung` berada di Blok 7, `Jalan Pintu Air` terbagi menurut kelas di Blok 8--9, sedangkan segmen *bottleneck* akhir berada di Blok 10. Nilai penambah minimum di seluruh 33 segmen adalah $\Delta = \min(400, 1.400, 2.400, 400, 1.400, 900, 450, 250) = \mathbf{250\text{ kend/jam}}$. Pengujian interaksi lengkap pada Tabel 25 menyingkap tiga temuan struktural utama:
+Visualisasi 2x3 pada **Gambar 7** menampilkan peta jaringan jalur paralel pengumpan menuju gerbang arteri (`node 5521643584`, total 800 kend/jam) di panel kiri, panel *zoom-in* segmen *bottleneck* `living_street` (250 menjadi 125 kend/jam) dan kotak legenda terpisah di kolom tengah, serta grafik batang perbandingan skenario di kolom kanan dengan latar `Esri.WorldTopoMap` (dipilih karena bebas *watermark* dibandingkan `CartoDB.Positron` yang kini mewajibkan *API key* maupun `tile.openstreetmap.org` yang mengembalikan galat `403 Access blocked` terhadap *User-Agent* bawaan `contextily`). Dari \path{bottleneck_max_flow_bekasi.csv}, seluruh 33 segmen dari asal `7702090877` ke tujuan `3469731315` tersaji berurutan dalam sepuluh blok jalan pada Tabel 24 ($1 + 14 + 1 + 2 + 1 + 7 + 1 + 2 + 3 + 1 = 33$ ruas). `Teluk Pucung` berada di Blok 7, `Jalan Pintu Air` terbagi menurut kelas di Blok 8--9, sedangkan segmen *bottleneck* akhir berada di Blok 10. Nilai penambah minimum berurutan sepanjang sepuluh blok tersebut adalah $\Delta = \min(400, 1.400, 2.400, 2.400, 2.400, 400, 1.400, 1.400, 900, 250) = \mathbf{250\text{ kend/jam}}$. Pengujian interaksi lengkap pada Tabel 25 menyingkap tiga temuan struktural utama:
 
 Pertama, mengenai **kuncian *sink* tunggal vs gerbang dan *multi-sink***, pemberhentian tujuan sebelum `living_street` membuat kapasitas keluar kawasan Bintang Metropol tertahan pada 800 kend/jam (Tabel 25 kolom b dan d). Penyebabnya ialah kedua jalur keluar aktif dari `7702090877` (`Jalan Bintang Raya` dan `Jalan Marinir Raya`) berstatus `residential` tanpa tag `lanes` (masing-masing `lanes` = 1 atau 400 kend/jam). Saat asal dipindahkan ke kolektor `10019434469`, kapasitas *multi-sink* mencapai 1.400 kend/jam sesudah koreksi dua arah (turun separuh dari angka mentah 2.800 kend/jam).
 
@@ -1397,19 +1468,19 @@ Ketiga, mengenai uji diskon hambatan dan waktu hijau APILL, pengali 0,80 (-20%) 
 
 ## A. Kesimpulan dan Rekomendasi Operasional (Pemetaan Rumusan Masalah & Tujuan)
 
-Seluruh kesimpulan berikut disusun secara berkorespondensi terhadap **Rumusan Masalah 1--3** (BAB I.B) serta **Tujuan Analisis 1--5** (BAB I.C):
+Seluruh kesimpulan berikut disusun secara berkorespondensi terhadap **Rumusan Masalah 1--3** (BAB I.B) serta **Tujuan Analisis 1--5** (BAB I.C), dengan penggunaan data sekunder terbuka (*Lawson Binus Syahdan* Zenodo `18159579` dan OpenStreetMap Kota Bekasi) yang telah dikonfirmasi dan disetujui dosen pengampu sebagai pengganti observasi lapangan primer:
 
 1. **Menjawab Rumusan Masalah 1 & Tujuan 1, 2, 5 — Teori Antrean (BAB III):** Pada dataset dasar, penambahan satu peladen ($M/M/2$) menurunkan utilisasi dari 80% ke 40% serta memangkas waktu tunggu 95,24% dari 16,00 menjadi 0,7619 menit. Pada data sekunder *Lawson Binus Syahdan* (Kontributor Zenodo 18159579, 2026), verifikasi manual $M/M/1$ (0,6603 menit) dan $M/M/2$ (0,0399 menit) cocok tepat terhadap keluaran Python. Sebaliknya, waktu tunggu empiris aktual jauh lebih tinggi dengan median 8,80 menit dan rata-rata **11,5486 menit** (Tabel 5). Selisih tersebut dipicu oleh beban konter *Meals/Coffee Corner* sebesar 57,26% serta lonjakan kedatangan jam 13.00--14.59 (25 pel/jam). Dalam uji *what-if* kapasitas gabungan efektif (Tabel 9), satu petugas mengalami *overload* saat jam puncak maupun lonjakan +50--100%. Dua unit paralel ($M/M/2$) memulihkan kestabilan pada skala rata-rata 5 jam, meskipun pada +100% (39,59 pel/jam) utilisasinya mencapai 86,67% dan akan *overload* jika puncak aktual 25,00 pel/jam ikut berlipat ganda melampaui 45,69 pel/jam. Sementara itu, pemisahan peran *tandem* tanpa tambahan staf konter makanan menjenuhkan *Meals+Coffee* hingga 99,26% (Tabel 10).
 
-   *Rekomendasi & Trade-off Operasional:* Terapkan skema **dua fasilitas paralel (M/M/2)** khusus pada jam puncak. Pada kasus dasar ($P_0 = 42{,}86\%$), petugas kedua dapat membantu tugas administrasi saat lengang. Untuk sistem ritel multi-stasiun seperti *Lawson*, pemisahan loket kasir wajib disertai penambahan petugas di *Meals+Coffee*. Karena jendela 17.00--17.59 terpotong di pelanggan ke-100 pukul 17.00.02 (jam sepi sah hanya 16.00--16.59), penjadwalan sif serta kelayakan ekonomi masih menunggu ketersediaan observasi primer bertanggal serta tarif biaya *server* dibandingkan biaya tunggu.
+   *Rekomendasi & Trade-off Operasional:* Terapkan skema **dua fasilitas paralel (M/M/2)** khusus pada jam puncak. Pada kasus dasar ($P_0 = 42{,}86\%$), petugas kedua dapat membantu tugas administrasi saat lengang. Untuk sistem ritel multi-stasiun seperti *Lawson*, pemisahan loket kasir wajib disertai penambahan petugas di *Meals+Coffee*. Karena jendela 17.00--17.59 terpotong di pelanggan ke-100 pukul 17.00.02 (jam sepi sah hanya 16.00--16.59), penjadwalan sif serta kelayakan ekonomi masih menunggu ketersediaan observasi primer bertanggal, jumlah staf aktif, serta tarif biaya *server* dibandingkan biaya tunggu.
 
-2. **Menjawab Rumusan Masalah 2 & Tujuan 1, 3, 5 — *Shortest Path* / Dijkstra (BAB IV):** Pada dataset dasar (`A` ke `F`), jalur optimal ialah $A \rightarrow C \rightarrow B \rightarrow E \rightarrow F$ sepanjang **13 km** melalui empat segmen, lebih ringkas daripada opsi 14 km maupun 15 km. Pada jaringan OSM Bekasi, rute dasar menempuh **3,1655 km** dalam 35 simpul. Hasil itu identik dengan relaksasi manual pada simpul `5513077099` ($2{,}2047 + 0{,}9608 = 3{,}1655$ km). Penutupan satu segmen `Jl. Kyai Haji Muchtar Tabrani` menaikkan jarak 14,55% ke 3,6259 km, sedangkan penutupan penuh koridor menaikkan jarak 81,30% ke 5,7391 km (Tabel 18). Akses ke tujuan terputus total bila `Jalan Pintu Air` dan `Jalan Pintu Air Raya` ditutup bersamaan. Selain itu, perlambatan kolektor selektif maupun proporsional langsung menggeser rute tercepat ke jalur `Jalan Pintu Air Raya` dalam waktu tempuh 11,47--12,78 menit.
+2. **Menjawab Rumusan Masalah 2 & Tujuan 1, 3, 5 — *Shortest Path* / Dijkstra (BAB IV):** Pada dataset dasar (`A` ke `F`), jalur optimal ialah $A \rightarrow C \rightarrow B \rightarrow E \rightarrow F$ sepanjang **13 km** melalui empat segmen, lebih ringkas daripada opsi 14 km maupun 15 km. Pada *snapshot* statis beku OSM Bekasi (5.914 simpul, 15.083 ruas berarah), rute dasar menempuh **3,1655 km** dalam 35 simpul (2.418 iterasi). Hasil itu identik dengan relaksasi manual pada simpul `5513077099` ($2{,}2047 + 0{,}9608 = 3{,}1655$ km). Penutupan satu segmen `Jl. Kyai Haji Muchtar Tabrani` (455,8 m) menaikkan jarak 14,55% ke 3,6259 km (2.693 iterasi), sedangkan penutupan penuh koridor menaikkan jarak 81,30% ke 5,7391 km lewat `Jl. Marinir Raya`--`Jl. Bhakti Jaya Raya`--`Jl. Raya Rawa Bugel` (Tabel 18). Akses ke tujuan terputus total bila `Jalan Pintu Air` dan `Jalan Pintu Air Raya` ditutup bersamaan. Selain itu, perlambatan kolektor selektif maupun proporsional langsung menggeser rute tercepat ke jalur `Jl. Sawah Inda`--`Jalan Pintu Air Raya` dalam waktu tempuh 11,47--12,78 menit.
 
-   *Rekomendasi & Trade-off Operasional:* Gunakan rute 4 segmen (13 km) pada kasus dasar karena jumlah persimpangannya lebih sedikit daripada opsi lima segmen yang berjarak sama. Pada kasus Bekasi, rute pengalihan +14,55% hanya sah bagi gangguan segmen tengah karena masih melewati 60% panjang koridor awal. Untuk penutupan total koridor, protokol darurat perlu memakai jalur 5,7391 km dan berhenti sebelum segmen publik `living_street` Stasiun Bekasi. Dampak nyata terhadap penghematan bahan bakar minyak (BBM) dan waktu siklus tetap perlu divalidasi langsung di lapangan.
+   *Rekomendasi & Trade-off Operasional:* Gunakan rute 4 segmen (13 km) pada kasus dasar karena jumlah persimpangannya lebih sedikit daripada opsi lima segmen yang berjarak sama. Pada kasus Bekasi, rute pengalihan +14,55% hanya sah bagi gangguan segmen tengah karena masih melewati 60% panjang koridor awal. Untuk penutupan total koridor, protokol darurat perlu memakai jalur 5,7391 km dan berhenti sebelum segmen publik `living_street` Stasiun Bekasi. Dampak nyata terhadap penghematan bahan bakar minyak (BBM) dan waktu siklus tetap perlu divalidasi langsung bersama batas tonase truk, perlintasan rel, dan fase APILL di lapangan.
 
-3. **Menjawab Rumusan Masalah 3 & Tujuan 1, 4, 5 — *Maximum Flow* / Edmonds-Karp (BAB V):** Pada dataset dasar (`S` ke `T`), lima iterasi manual menghasilkan aliran maksimum **18 unit/hari**. Hasil itu cocok penuh dengan *minimum cut* pada ruas keluar gudang (`S -> A` dan `S -> B`). Pada peta OSM Bekasi, aliran menuju Stasiun Bekasi (`3469731315`) terkunci pada **250 kend/jam** oleh ruas akhir *in-degree* = 1 bertipe `living_street`, lalu turun ke 125 kend/jam saat dipangkas 50% (Tabel 22 dan Tabel 24). Uji sensitivitas Tabel 25 membuktikan kapasitas keluar perumahan sebelum `living_street` adalah 800 kend/jam pada 1 lajur/arah atau 1.250--1.600 kend/jam bila diperlebar ke 2 lajur/arah. Sementara itu, waktu hijau APILL 0,50 menurunkan gerbang ke 425 kend/jam, dan diskon hambatan -20% hingga -40% membentuk rentang 150--250 kend/jam di *sink* atau 840--1.400 kend/jam di *multi-sink* kolektor.
+3. **Menjawab Rumusan Masalah 3 & Tujuan 1, 4, 5 — *Maximum Flow* / Edmonds-Karp (BAB V):** Pada dataset dasar (`S` ke `T`), lima iterasi manual menghasilkan aliran maksimum **18 unit/hari**. Hasil itu cocok penuh dengan *minimum cut* pada ruas keluar gudang (`S -> A` dan `S -> B`). Pada peta OSM Bekasi, aliran menuju Stasiun Bekasi (`3469731315`) terkunci pada **250 kend/jam** oleh ruas akhir *in-degree* = 1 bertipe `living_street` bertag asli `lanes = 1`, lalu turun ke 125 kend/jam saat dipangkas 50% (Tabel 22 dan Tabel 24). Uji sensitivitas Tabel 25 membuktikan kapasitas keluar perumahan sebelum `living_street` adalah 800 kend/jam pada 1 lajur/arah atau 1.250--1.600 kend/jam bila diperlebar ke 2 lajur/arah. Sementara itu, waktu hijau APILL 0,50 menurunkan gerbang ke 425 kend/jam, dan diskon hambatan -20% hingga -40% membentuk rentang 150--250 kend/jam di *sink* atau 840--1.400 kend/jam di *multi-sink* kolektor.
 
-   *Rekomendasi & Trade-off Investasi:* Pada kasus dasar, pelebaran `S -> A` dan `S -> B` saja hanya menambah aliran +1 unit/hari menjadi 19 unit/hari sebelum potongan lapis kedua jenuh. Oleh sebab itu, peningkatan kapasitas yang lebih besar wajib memaketkan perbaikan hulu dan hilir secara bersamaan. Pada kasus Bekasi, karena 92,2% ruas memakai lajur bawaan pada graf statis, penetapan simpul distribusi harus menghindari akses terminal penumpang publik dan diawali survei V/C serta fase APILL.
+   *Rekomendasi & Trade-off Investasi:* Pada kasus dasar, pelebaran `S -> A` dan `S -> B` saja hanya menambah aliran +1 unit/hari menjadi 19 unit/hari sebelum potongan lapis kedua jenuh. Oleh sebab itu, peningkatan kapasitas yang lebih besar wajib memaketkan perbaikan hulu dan hilir secara bersamaan. Pada kasus Bekasi, karena 92,20% baris ruas (13.981 dari 15.163) memakai lajur bawaan pada graf statis, penetapan simpul distribusi harus menghindari akses terminal penumpang publik dan diawali survei V/C serta fase APILL.
 
 ## B. Jawaban Pertanyaan Reflektif (Bagian H)
 
@@ -1442,7 +1513,7 @@ Seluruh kesimpulan berikut disusun secara berkorespondensi terhadap **Rumusan Ma
 5. Boeing, G. (2025). Modeling and analyzing urban networks and amenities with OSMnx. *Geographical Analysis*, 57(4), 567--577. \url{https://doi.org/10.1111/gean.70009}
 6. Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. *Numerische Mathematik*, 1(1), 269--271. \url{https://doi.org/10.1007/BF01386390}
 7. Direktorat Jenderal Bina Marga. (1997). *Manual Kapasitas Jalan Indonesia (MKJI)* (No. 036/T/BM/1997). Departemen Pekerjaan Umum Republik Indonesia.
-8. Direktorat Jenderal Bina Marga. (2023). *Pedoman Kapasitas Jalan Indonesia (PKJI)* (SE Dirjen Bina Marga No. 09/P/BM/2023). Kementerian Pekerjaan Umum dan Perumahan Rakyat.
+8. Direktorat Jenderal Bina Marga. (2023). *Pedoman Kapasitas Jalan Indonesia (PKJI)* (Pedoman No. 09/P/BM/2023; SE Dirjen Bina Marga No. 09/SE/Db/2023). Kementerian Pekerjaan Umum dan Perumahan Rakyat.
 9. Edmonds, J., & Karp, R. M. (1972). Theoretical improvements in algorithmic efficiency for network flow problems. *Journal of the ACM*, 19(2), 248--264. \url{https://doi.org/10.1145/321694.321699}
 10. Ford, L. R., Jr., & Fulkerson, D. R. (1956). Maximal flow through a network. *Canadian Journal of Mathematics*, 8, 399--404. \url{https://doi.org/10.4153/CJM-1956-045-5}
 11. Girres, J.-F., & Touya, G. (2010). Quality assessment of the French OpenStreetMap dataset. *Transactions in GIS*, 14(4), 435--459. \url{https://doi.org/10.1111/j.1467-9671.2010.01203.x}
@@ -1452,15 +1523,15 @@ Seluruh kesimpulan berikut disusun secara berkorespondensi terhadap **Rumusan Ma
 15. Jackson, J. R. (1957). Networks of waiting lines. *Operations Research*, 5(4), 518--521. \url{https://doi.org/10.1287/opre.5.4.518}
 16. Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). *Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 39 Tahun 2021 tentang Integritas Akademik dalam Menghasilkan Karya Ilmiah*. Jakarta.
 17. Kendall, D. G. (1953). Stochastic processes occurring in the theory of queues and their analysis by the method of the imbedded Markov chain. *The Annals of Mathematical Statistics*, 24(3), 338--354. \url{https://doi.org/10.1214/aoms/1177728975}
-18. Kontributor Zenodo 18159579 [identitas penyusun dianonimkan demi privasi mahasiswa pada lembar `Group Members`]. (2026, 6 Januari). *Operation Scheduling with Customer Traffic Analysis to Improve Service Efficiency at Lawson Binus Syahdan* [Dataset Excel; lembar `Field Observation Data`]. Zenodo (rilis 2026-01-06, lisensi `CC-BY-4.0`, versi arsip lokal 18159579). \url{https://doi.org/10.5281/zenodo.18159579} | \url{https://zenodo.org/records/18159579}
+18. Kontributor Zenodo 18159579 [identitas penyusun dianonimkan demi privasi mahasiswa pada lembar `Group Members`]. (2026, 6 Januari). *Operation Scheduling with Customer Traffic Analysis to Improve Service Efficiency at Lawson Binus Syahdan* [Dataset Excel; lembar `Field Observation Data`]. Zenodo (rilis 2026-01-06, lisensi `CC-BY-4.0`, DOI versi 10.5281/zenodo.18159579; DOI konsep 10.5281/zenodo.18159578). \url{https://doi.org/10.5281/zenodo.18159579} | \url{https://zenodo.org/records/18159579}
 19. Law, A. M. (2015). *Simulation Modeling and Analysis* (5th ed.). McGraw-Hill Education.
 20. Lilliefors, H. W. (1969). On the Kolmogorov-Smirnov test for the exponential distribution with mean unknown. *Journal of the American Statistical Association*, 64(325), 387--389. \url{https://doi.org/10.1080/01621459.1969.10500983}
 21. Little, J. D. C. (1961). A proof for the queuing formula: $L = \lambda W$. *Operations Research*, 9(3), 383--387. \url{https://doi.org/10.1287/opre.9.3.383}
 22. Loder, A., Ambühl, L., Menendez, M., & Axhausen, K. W. (2019). Understanding traffic capacity of urban networks. *Scientific Reports*, 9, 16283. \url{https://doi.org/10.1038/s41598-019-51539-5}
 23. McKinney, W. (2010). Data structures for statistical computing in Python. Dalam *Proceedings of the 9th Python in Science Conference (SciPy 2010)*, 56--61. \url{https://doi.org/10.25080/majora-92bf1922-00a}
-24. OpenStreetMap contributors. (2026). *OpenStreetMap road network extract (`network_type="drive"`, Overpass API koridor Bekasi, diakses 22 Desember 2026)*. OpenStreetMap Foundation (Lisensi ODbL). \url{https://www.openstreetmap.org}
-25. OpenStreetMap Foundation & Nominatim contributors. (2026). *Nominatim geocoding software and web service* (Lisensi GPL, diakses 22 Desember 2026). \url{https://nominatim.org}
-26. Pirra, M., Carboni, A., & Deflorio, F. (2021). Freight delivery services in urban areas: Monitoring accessibility from vehicle traces and road network modelling. *Research in Transportation Business & Management*, 45, 100680. \url{https://doi.org/10.1016/j.rtbm.2021.100680}
+24. OpenStreetMap contributors. (2026). *OpenStreetMap road network extract (`network_type="drive"`, Overpass API `maps.mail.ru` koridor Bekasi, `[date:"2026-12-23T09:54:25Z"]`, snapshot beku `osm_bekasi_drive.graphml`, 23 Desember 2026)*. OpenStreetMap Foundation (Lisensi ODbL). \url{https://www.openstreetmap.org}
+25. OpenStreetMap Foundation & Nominatim contributors. (2026). *Nominatim geocoding software and web service* (Lisensi GPL, diakses 23 Desember 2026). \url{https://nominatim.org}
+26. Pirra, M., Carboni, A., & Deflorio, F. (2021). Freight delivery services in urban areas: Monitoring accessibility from vehicle traces and road network modelling. *Research in Transportation Business & Management*, 45 (edisi cetak 2022; terbit daring 2021), 100680. \url{https://doi.org/10.1016/j.rtbm.2021.100680}
 27. R Core Team. (2025). *R: A language and environment for statistical computing* (Version 4.5.1). R Foundation for Statistical Computing. \url{https://www.R-project.org/}
 28. Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., ... van Mulbregt, P. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods*, 17(3), 261--272. \url{https://doi.org/10.1038/s41592-019-0686-2}
 29. Wickham, H., Hester, J., & Bryan, J. (2024). *readr: Read rectangular text data* (R package version 2.1.5). CRAN. \url{https://doi.org/10.32614/CRAN.package.readr}
@@ -1471,11 +1542,11 @@ Seluruh kesimpulan berikut disusun secara berkorespondensi terhadap **Rumusan Ma
 
 ## A. Bukti Data Sekunder, Sampel Berkas, dan Kode Program Inti (Bagian I.1 & I.4)
 
-Daftar berkas sumber dan keluaran utama proyek pada repositori tugas:
+Daftar berkas sumber dan keluaran utama proyek pada repositori publik \url{https://github.com/YanDraa/RisOps}:
 
 - Kode komputasi Fase 1 (Dataset Dasar): \path{src/kasus_pdf/01_queueing_theory.ipynb}, \path{src/kasus_pdf/02_shortest_path.ipynb}, \path{src/kasus_pdf/03_max_flow.ipynb} dengan masukan di \path{data/01_dataset_pdf/} (\path{bab3_antrean/parameter_antrean_pdf.csv}, \path{bab4_shortest_path/jarak_rute_pdf.csv}, \path{bab5_max_flow/kapasitas_aliran_pdf.csv}).
 - Kode komputasi Fase 2 (Validasi Antrean *Lawson*): \path{src/validasi_mandiri/01_validasi_antrean.ipynb} dengan data bersih \path{data/02_data_mandiri/bab3_antrean/antrian_lawson.csv}.
-- Kode komputasi Fase 2 (Validasi Rute Nyata OSM via OSMnx): \path{src/validasi_mandiri/02_validasi_shortest_path.ipynb} (\path{data/02_data_mandiri/bab4_shortest_path/jarak_rute.csv}) dan \path{src/validasi_mandiri/03_validasi_max_flow.ipynb} (\path{data/02_data_mandiri/bab5_max_flow/kapasitas_rute.csv}), disertai peta visualisasi \path{output/02_hasil_mandiri/bab4_shortest_path/peta_shortest_path.png} dan \path{output/02_hasil_mandiri/bab5_max_flow/peta_max_flow.png}.
+- Kode komputasi Fase 2 (Validasi Rute Nyata OSM via OSMnx): \path{src/validasi_mandiri/02_validasi_shortest_path.ipynb} (\path{data/02_data_mandiri/bab4_shortest_path/jarak_rute.csv}) dan \path{src/validasi_mandiri/03_validasi_max_flow.ipynb} (\path{data/02_data_mandiri/bab5_max_flow/kapasitas_rute.csv}), berlandaskan *snapshot* statis beku \path{data/02_data_mandiri/osm_bekasi_drive.graphml} serta metadata \path{data/02_data_mandiri/osm_bekasi_snapshot_meta.json}, disertai peta visualisasi \path{output/02_hasil_mandiri/bab4_shortest_path/peta_shortest_path.png} dan \path{output/02_hasil_mandiri/bab5_max_flow/peta_max_flow.png}.
 
 ### Cuplikan Data Sekunder Bersih dan Ekstrak Jaringan (10 Baris Pertama)
 
@@ -1494,7 +1565,9 @@ if (file.exists(path_raw_lawson)) {
       booktabs = TRUE,
       caption  = fmt_cap("Cuplikan 10 Baris Pertama Data Sekunder Bersih Kasir *Payment* (*Lawson Binus Syahdan*)")
     ),
-    font_size = 9
+    lebar_kolom = c("1" = "0.8cm", "2" = "2.4cm", "3" = "1.8cm", "4" = "1.8cm", "5" = "1.8cm", "6" = "1.8cm", "7" = "1.8cm"),
+    font_size = 9,
+    sumber = "Cuplikan data bersih \\path{antrian_lawson.csv} (diolah dari Zenodo Record 18159579, \\texttt{CC-BY-4.0})."
   )
 }
 ```
@@ -1518,7 +1591,9 @@ if (has_readxl && file.exists(path_xlsx_lawson)) {
       booktabs = TRUE,
       caption  = fmt_cap("Cuplikan 10 Baris Pertama Komponen Layanan Gabungan pada Lembar Sumber Excel *Lawson*")
     ),
-    font_size = 9
+    lebar_kolom = c("1" = "1.2cm", "2" = "2.6cm", "3" = "2.6cm", "4" = "2.6cm", "5" = "2.6cm"),
+    font_size = 9.5,
+    sumber = "Cuplikan lembar \\textit{Field Observation Data} berkas Excel \\textit{Lawson Binus Syahdan} (Zenodo Record 18159579, \\texttt{CC-BY-4.0})."
   )
 }
 ```
@@ -1536,8 +1611,9 @@ if (file.exists(path_raw_jarak)) {
       booktabs = TRUE,
       caption  = fmt_cap("Cuplikan 10 Baris Pertama Ekstrak Jaringan Jarak OpenStreetMap Bekasi")
     ),
-    lebar_kolom = c("1" = "1.8cm", "2" = "1.9cm", "3" = "2.7cm", "4" = "1.9cm", "5" = "1.4cm", "6" = "1.6cm"),
-    font_size = 9
+    lebar_kolom = c("1" = "2.2cm", "2" = "2.2cm", "3" = "3.5cm", "4" = "2.1cm", "5" = "1.6cm", "6" = "1.9cm"),
+    font_size = 9,
+    sumber = "Cuplikan ekstrak \\path{jarak_rute.csv} dari graf OpenStreetMap Bekasi via \\texttt{osmnx} (lisensi ODbL)."
   )
 }
 ```
@@ -1561,8 +1637,9 @@ if (file.exists(path_raw_kap)) {
       booktabs = TRUE,
       caption  = fmt_cap("Cuplikan 10 Baris Pertama Ekstrak Kapasitas dan Ringkasan Asumsi OpenStreetMap Bekasi")
     ),
-    lebar_kolom = c("1" = "1.7cm", "2" = "1.8cm", "3" = "2.1cm", "4" = "1.7cm", "5" = "0.9cm", "6" = "1.4cm", "7" = "1.6cm"),
-    font_size = 8.5
+    lebar_kolom = c("1" = "2.0cm", "2" = "2.0cm", "3" = "2.7cm", "4" = "2.0cm", "5" = "1.0cm", "6" = "1.7cm", "7" = "2.0cm"),
+    font_size = 9,
+    sumber = "Cuplikan ekstrak \\path{kapasitas_rute.csv} dari graf OpenStreetMap Bekasi via \\texttt{osmnx} dan parameter Tabel 1."
   )
 }
 ```
@@ -1582,7 +1659,7 @@ from scipy import stats
 
 def hitung_mmc(lam: float, mu: float, c: int) -> dict:
     # INPUT: lam (/jam), mu (/jam), c (jumlah peladen)
-    # PROSES: Hitung r, utilisasi rho, P0, Lq, Wq
+    # PROSES: Hitung r, utilisasi rho, P0, peluang tanpa tunggu, Lq, Wq
     r, rho = lam / mu, lam / (c * mu)
     if rho >= 1.0:
         return {
@@ -1593,6 +1670,7 @@ def hitung_mmc(lam: float, mu: float, c: int) -> dict:
     suku_awal = sum((r ** n) / math.factorial(n) for n in range(c))
     suku_ekor = (r ** c) / (math.factorial(c) * (1.0 - rho))
     p0 = 1.0 / (suku_awal + suku_ekor)
+    p_no_wait = p0 * suku_awal
     denom = math.factorial(c) * ((1.0 - rho) ** 2)
     lq = (p0 * (r ** c) * rho) / denom
     # OUTPUT: Kamus metrik stabilitas, utilisasi, antrean, & tunggu
@@ -1600,6 +1678,7 @@ def hitung_mmc(lam: float, mu: float, c: int) -> dict:
         "Stabil": True,
         "Utilisasi_Persen": round(rho * 100.0, 2),
         "P0_Persen": round(p0 * 100.0, 2),
+        "Peluang_Tanpa_Tunggu_Persen": round(p_no_wait * 100.0, 2),
         "Lq_Pelanggan": round(lq, 4),
         "Wq_Menit": round((lq / lam) * 60.0, 4),
     }
@@ -1635,7 +1714,13 @@ dt = np.diff(pts)
 q_t = [
     np.sum((arr_s <= p) & (p < beg_s)) * d for p, d in zip(pts[:-1], dt)
 ]
-lq_t = np.sum(q_t) / (end_s.max() - arr_s[0])
+s_t = [
+    d for p, d in zip(pts[:-1], dt)
+    if np.any((beg_s <= p) & (p < end_s))
+]
+tot_s = end_s.max() - arr_s[0]
+lq_t = np.sum(q_t) / tot_s
+rho_u = round(sum(s_t) / tot_s * 100.0, 2)
 tump = sum(beg_s[i] < end_s[i - 1] for i in range(1, len(beg_s)))
 
 # Dekomposisi Meals+Coffee, M/G/1, dan Tandem (Tabel 6, 9, 10)
@@ -1660,6 +1745,11 @@ mg1_wq = (
 )
 m1, m2 = hitung_mmc(lam_law, mu_law, 1), hitung_mmc(lam_law, mu_law, 2)
 print("M/M/1 & M/M/2:", m1, m2)
+print(
+    "rho_u & NoWait M2 (%):",
+    rho_u,
+    m2["Peluang_Tanpa_Tunggu_Persen"],
+)
 p_chi = round(stats.chisquare(jam_cnt).pvalue, 4)
 print(
     "ACF/BM/Lq/Chi2:",
@@ -1849,20 +1939,30 @@ SPD = {
 
 
 def uji_sp(
-    spd_map: dict, exclude_nm: tuple[str, ...] = ()
+    spd_map: dict,
+    exclude_nm: tuple[str, ...] = (),
+    exact: bool = False,
+    weight: str = "t",
 ) -> tuple[float, float] | None:
     g = nx.DiGraph()
     for _, r in df_osm.iterrows():
-        if any(ex in str(r["nama_jalan"]) for ex in exclude_nm):
+        nm = str(r["nama_jalan"])
+        hit = (
+            (nm in exclude_nm)
+            if exact
+            else any(ex in nm for ex in exclude_nm)
+        )
+        if hit:
             continue
         u, v = int(r["asal_node"]), int(r["tujuan_node"])
         d_km, hw = float(r["jarak_km"]), r["highway"]
         t_m = (d_km / spd_map.get(hw, 20)) * 60.0
-        if not g.has_edge(u, v) or t_m < g[u][v]["t"]:
+        val = t_m if weight == "t" else d_km
+        if not g.has_edge(u, v) or val < g[u][v][weight]:
             g.add_edge(u, v, d=d_km, t=t_m)
     if not nx.has_path(g, 7702090877, 3469731315):
         return None
-    p = nx.shortest_path(g, 7702090877, 3469731315, weight="t")
+    p = nx.shortest_path(g, 7702090877, 3469731315, weight=weight)
     tot_d = round(sum(g[a][b]["d"] for a, b in zip(p[:-1], p[1:])), 4)
     tot_t = round(sum(g[a][b]["t"] for a, b in zip(p[:-1], p[1:])), 2)
     return tot_d, tot_t
@@ -1878,11 +1978,28 @@ SPD_prop = {
     for k, v in SPD.items()
 }
 print(
-    "SP Tabel 18:",
+    "SP waktu (Tabel 18):",
     uji_sp(SPD),
     uji_sp(SPD_sel),
     uji_sp(SPD_prop),
-    uji_sp(SPD, ("Pintu Air",)),
+)
+print(
+    "Tutup Muchtar Tabrani:",
+    uji_sp(SPD, ("Jalan Kyai Haji Muchtar Tabrani",), True, "d"),
+)
+print(
+    "Tutup Bulevar Selatan:",
+    uji_sp(SPD, ("Jalan Bulevar Selatan",), True, "d"),
+)
+print(
+    "Tutup Pintu Air eksak:",
+    uji_sp(SPD, ("Jalan Pintu Air",), True, "d"),
+)
+print(
+    "Tutup Pintu Air+Raya:",
+    uji_sp(
+        SPD, ("Jalan Pintu Air", "Jalan Pintu Air Raya"), True, "d"
+    ),
 )
 
 # PROSES B: Sensitivitas Edmonds-Karp, APILL, & 2-lajur (Tabel 25)
@@ -1965,18 +2082,18 @@ df_ai <- data.frame(
     "Nama alat AI yang digunakan",
     "Untuk keperluan apa AI digunakan?",
     "Contoh prompt/instruksi utama",
-    "Bagian yang dikerjakan mandiri mahasiswa vs dibantu AI",
-    "Prosedur verifikasi kebenaran & kesiapan Bagian J",
-    "Pernyataan tanggung jawab akademik"
+    "Bagian jawaban/kode yang dibantu AI",
+    "Bagaimana cara memeriksa kebenaran hasil bantuan AI?",
+    "Pernyataan tanggung jawab"
   ),
   Keterangan = c(
-    "Ya (sebagai alat bantu pemahaman kode, debugging, pengecekan tata bahasa EYD V, dan perapian tata letak R Markdown).",
-    "Google Antigravity IDE (asisten AI Gemini).",
-    "Memahami konsep antrean dan graf, pembuatan ide atau kerangka pengujian yang spesifikasinya ditetapkan mahasiswa, debugging kode notebook .ipynb maupun ekstraksi CSV/PNG, perapian tabel LaTeX/kableExtra, serta penyuntingan EYD V.",
-    "1) 'Bantu cek bug logika Dijkstra dan Edmonds-Karp agar sesuai hukum kekekalan aliran'; 2) 'Rapikan tabel kableExtra dan margin kanan LaTeX di laporan_operasi_riset.Rmd tanpa mengubah angka CSV'; 3) 'Bantu periksa logika skrip uji sensitivitas kapasitas dua arah sesuai spesifikasi saya serta cek ejaan EYD V'.",
-    "Dirumuskan & diputuskan mahasiswa: pemilihan dataset terbuka (Zenodo 18159579 & koridor Bekasi), penetapan asumsi kapasitas PKJI/MKJI, evaluasi titik tujuan dan skenario uji, perhitungan manual penuh, serta sintesis trade-off. Dibantu AI: pemberian ide strukturisasi kode, debugging sintaks Python/R, tata letak visual/LaTeX, dan pemeriksaan gaya bahasa.",
-    "Mahasiswa menjalankan dan memeriksa manual seluruh perhitungan tiga metode (M/M/1 & M/M/2 Lawson, relaksasi simpul 5513077099, 5 iterasi Edmonds-Karp PDF, dan 33 ruas Bekasi), menguji autokorelasi Batch Means, KS, dan Chi-kuadrat, memvalidasi DOI Crossref/OpenAlex, serta menyiapkan jawaban uji lisan Bagian J.",
-    "Saya menyatakan bahwa seluruh data, asumsi, perhitungan manual, hasil komputasi, dan kesimpulan telah saya periksa ulang secara mandiri dan dapat saya pertanggungjawabkan sesuai Permendikbudristek No. 39 Tahun 2021."
+    "Ya (sebagai alat bantu pencarian kandidat dataset terbuka, pemahaman konsep, debugging kode, pengecekan tata bahasa EYD V, dan perapian tata letak R Markdown).",
+    "Google Antigravity IDE, Gemini, dan Claude.",
+    "Pencarian kandidat dataset terbuka beserta sumber resminya, pemahaman konsep antrean dan graf, debugging kode Python/R pada notebook .ipynb maupun ekstraksi CSV/PNG, perapian tata letak tabel LaTeX/kableExtra serta peta, dan penyuntingan EYD V.",
+    "1) 'Carikan kandidat dataset terbuka Teori Antrian (minimal 30 baris data mentah dari repositori atau jurnal terbuka, kolom waktu kedatangan & layanan lengkap, serta rujukan akademik jelas untuk perbandingan M/M/1 vs M/M/2)'; 2) 'Bantu cek bug logika Dijkstra, Edmonds-Karp, dan sensitivitas kapasitas dua arah sesuai spesifikasi saya, lalu rapikan tata letak LaTeX tanpa mengubah angka CSV'.",
+    "Dirumuskan & diputuskan mahasiswa: pemilihan dataset terbuka (Zenodo 18159579 & koridor OSM Bekasi), penetapan asumsi kapasitas PKJI/MKJI, evaluasi titik tujuan dan skenario uji, perhitungan manual penuh, serta sintesis trade-off. Dibantu AI: pemberian ide strukturisasi kode, debugging sintaks Python/R, tata letak visual/LaTeX, dan pemeriksaan gaya bahasa.",
+    "Seluruh kandidat dataset diunduh dan diperiksa langsung dari sumber aslinya; seluruh perhitungan tiga metode (M/M/1 & M/M/2 Lawson, relaksasi simpul 5513077099, 5 iterasi Edmonds-Karp PDF, dan 33 ruas Bekasi) serta uji diagnostik (Batch Means, KS, Chi-kuadrat) diverifikasi silang secara manual dengan pustaka Python/R; setiap angka pada narasi dicocokkan ulang 100% terhadap berkas CSV proyek dan disiapkan untuk uji lisan Bagian J.",
+    "Saya menyatakan bahwa data, perhitungan, analisis, dan kesimpulan telah diperiksa dan dapat dipertanggungjawabkan (sesuai Permendikbudristek No. 39 Tahun 2021)."
   )
 )
 names(df_ai) <- c("Unsur Deklarasi (Bagian L)", "Penjelasan Jujur dan Keterlacakan")
@@ -1986,7 +2103,8 @@ rapikan_tabel(
     booktabs = TRUE,
     caption  = fmt_cap("Formulir Deklarasi Penggunaan AI (Bagian L)")
   ),
-  lebar_kolom = c("1" = "4.4cm", "2" = "8.4cm"),
-  font_size = 9.5
+  lebar_kolom = c("1" = "4.8cm", "2" = "10.1cm"),
+  font_size = 9.5,
+  sumber = "Deklarasi penulis sesuai Formulir Bagian L pedoman tugas dan Permendikbudristek No. 39 Tahun 2021."
 )
 ```

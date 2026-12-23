@@ -1,0 +1,44 @@
+{
+  "query_asal": "Jalan Bintang Raya, Bekasi",
+  "query_tujuan": "Stasiun Bekasi, Kota Bekasi",
+  "pt_asal": [
+    -6.2143944,
+    107.0039441
+  ],
+  "pt_tujuan": [
+    -6.2362143,
+    106.9987436
+  ],
+  "node_asal": 7702090877,
+  "node_tujuan": 3469731315,
+  "center": [
+    -6.22530435,
+    107.00134385
+  ],
+  "dist": 2400,
+  "bbox": {
+    "west": 106.97963213,
+    "south": -6.24688804,
+    "east": 107.02305557,
+    "north": -6.20372066
+  },
+  "bbox_tuple": [
+    106.97963213,
+    -6.24688804,
+    107.02305557,
+    -6.20372066
+  ],
+  "network_type": "drive",
+  "simplify": true,
+  "highway_filter": "[\"highway\"][\"area\"!~\"yes\"][\"access\"!~\"private\"][\"highway\"!~\"abandoned|bridleway|bus_guideway|construction|corridor|cycleway|elevator|escalator|footway|no|path|pedestrian|planned|platform|proposed|raceway|razed|rest_area|service|services|steps|track\"][\"motor_vehicle\"!~\"no\"][\"motorcar\"!~\"no\"][\"service\"!~\"alley|driveway|emergency_access|parking|parking_aisle|private\"]",
+  "overpass_url": "https://maps.mail.ru/osm/tools/overpass/api",
+  "overpass_date_filter": "2026-12-23T09:54:25Z",
+  "timestamp_osm_base": "2026-12-23T10:31:21Z",
+  "http_date": "Wed, 23 Dec 2026 10:32:22 GMT",
+  "local_utc_timestamp": "2026-12-23T10:32:27Z",
+  "graph_stats": {
+    "nodes": 5914,
+    "multidigraph_edges": 15163,
+    "directed_edges": 15083
+  }
+}

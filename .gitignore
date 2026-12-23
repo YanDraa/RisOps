@@ -7,3 +7,14 @@ konfigurasi_agen_proyek_operasi_riset.md
 cache
 rekap_progres_laporan_riset_operasi.md
 tmp_audit/
+.Rhistory
+.RData
+.Rproj.user/
+*.aux
+*.toc
+*.lot
+*.lof
+*.out
+*.synctex.gz
+__pycache__/
+.ipynb_checkpoints/
