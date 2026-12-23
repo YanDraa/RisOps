@@ -1,4 +1,4 @@
-﻿<div align="center">
+��﻿<div align="center">
 
 # 📊 RisOp — Proyek Operasi Riset (Sains Data, ITSB)
 
@@ -17,7 +17,7 @@
 
 ---
 
-> **Catatan Kejujuran Akademik:** Proyek ini terdiri dari **Fase 1** (dataset dasar soal) dan **Fase 2** (validasi mandiri berbasis **data sekunder terbuka** dari **Zenodo `18159579`** dan **OpenStreetMap** via `osmnx`, tanpa data fiktif). Seluruh perhitungan dieksekusi ulang dari nol agar dapat diverifikasi silang dengan perhitungan manual.
+> **Catatan Kejujuran Akademik:** Proyek ini terdiri dari **Fase 1** (dataset dasar soaldan **Fase 2** (validasi mandiri berbasis **data sekunder terbuka** dari **Zenodo `18159579`** dan **OpenStreetMap** via `osmnx`, tanpa data fiktif). Seluruh perhitungan dieksekusi ulang dari nol agar dapat diverifikasi silang dengan perhitungan manual.
 
 ## 🧭 Navigasi Cepat
 - [Ringkasan Eksekutif & Hasil Utama](#-ringkasan-eksekutif--hasil-utama)
@@ -33,7 +33,7 @@
 | Metode | Kasus Dasar PDF (Fase 1) | Validasi Mandiri & *What-If* (Fase 2) |
 | :--- | :--- | :--- |
 | **⏳ Teori Antrian** | **M/M/1 vs M/M/2** ($\lambda=12$/jam, $\mu=15$/jam): waktu tunggu $W_q$ turun **95,24%** (`16,00` → `0,76` mnt). | **Lawson Binus Syahdan** (`Zenodo 18159579`, $n=100$): Empiris **11,55 mnt** vs M/M/1 **0,66 mnt** vs M/M/2 **0,04 mnt**. Pada lonjakan **+100%**, M/M/2 memangkas $W_q$ sebesar **94,4%**. |
-| **🗺️ *Shortest Path*** | **Dijkstra** (`A` → `F`): rute optimal **`A → C → B → E → F`** sepanjang **13 km** (4 segmen). | **OpenStreetMap Bekasi** (`Ruko Bintang Metropol → Stasiun Bekasi`): **3,1655 km** normal vs **3,6259 km** (+14,55%) saat Jl. KH Muchtar Tabrani ditutup. |
+| **🗺️ *Shortest Path*** | **Dijkstra** (`A` → `F`): rute optimal **`A → C → B → E → F`** sepanjang **13 km** (4 segmen). | **OpenStreetMap Bekasi** (`Ruko Bintang Metropol → Stasiun Bekasi`): **3,1655 km** normal vs **3,6259 km** (+14,55%saat Jl. KH Muchtar Tabrani ditutup. |
 | **🚰 *Maximum Flow*** | **Edmonds-Karp** (`S` → `T`): aliran maksimum **18 unit/hari**, *bottleneck* utama di `S → A` dan `S → B`. | **OpenStreetMap Bekasi**: aliran maksimum **250 kend/jam** (tertahan di segmen akhir `living_street`) vs **125 kend/jam** saat kapasitas *bottleneck* turun 50%. |
 
 ---
@@ -126,8 +126,8 @@ Lalu jalankan notebook sesuai urutan:
 > *Catatan: Notebook `02` dan `03` pada Fase 2 memerlukan koneksi internet untuk mengunduh graf jalan dari OpenStreetMap melalui `osmnx`.*
 
 ### 2. Kompilasi Laporan Akhir (`laporan_operasi_riset.pdf`)
-1. Buka [`laporan_operasi_riset.Rmd`](laporan_operasi_riset.Rmd) di **RStudio**.
-2. Pastikan paket R (`knitr`, `readr`, `kableExtra`) dan LaTeX (`tinytex`/`pdflatex`) sudah terpasang.
+1. Buka [`laporan_operasi_riset.Rmd`](laporan_operasi_riset.Rmddi **RStudio**.
+2. Pastikan paket R (`knitr`, `readr`, `kableExtra`dan LaTeX (`tinytex`/`pdflatex`) sudah terpasang.
 3. Klik **Knit to PDF**.
 
 ---
@@ -144,4 +144,4 @@ Lalu jalankan notebook sesuai urutan:
 **Disusun oleh:** Fityanandra Athar Adyaksa (`52250059`)  
 Program Studi **Sains Data** · **Institut Teknologi Sains Bandung (ITSB)** · 2026
 
-</div>
+</div>
