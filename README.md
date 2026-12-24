@@ -8,7 +8,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Google%20Colab-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/)
 [![R Markdown](https://img.shields.io/badge/R%20Markdown-PDF%20Report-276DC3?style=for-the-badge&logo=r&logoColor=white)](laporan_operasi_riset.Rmd)
-[![Laporan PDF](https://img.shields.io/badge/Laporan-PDF%20(46%20halaman)-D32F2F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](laporan_operasi_riset.pdf)
+[![Laporan PDF](https://img.shields.io/badge/Laporan-PDF%20(50%20halaman)-D32F2F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](laporan_operasi_riset.pdf)
 [![OpenStreetMap](https://img.shields.io/badge/Data-OpenStreetMap-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white)](https://www.openstreetmap.org/)
 
 <br/>

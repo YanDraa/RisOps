@@ -43,9 +43,9 @@ header-includes:
 - \fancyfoot[C]{\thepage}
 - \renewcommand{\headrulewidth}{0.5pt}
 - \renewcommand{\footrulewidth}{0.5pt}
-- "\\makeatletter\n\\renewcommand\\section{\\@startsection{section}{1}{\\z@}{-10pt
-  \\@plus -2pt \\@minus -2pt}{4pt \\@plus 1pt}{\\normalfont\\fontsize{13}{15.5}\\selectfont\\bfseries}}\n\\renewcommand\\subsection{\\@startsection{subsection}{2}{\\z@}{-8pt
-  \\@plus -2pt \\@minus -2pt}{3pt \\@plus 1pt}{\\normalfont\\fontsize{11}{13.5}\\selectfont\\bfseries}}\n\\makeatother\n"
+- "\\makeatletter\n\\renewcommand\\section{\\@startsection{section}{1}{\\z@}{-12pt
+  \\@plus -2pt \\@minus -2pt}{6pt \\@plus 1pt}{\\normalfont\\fontsize{14}{17}\\selectfont\\bfseries}}\n\\renewcommand\\subsection{\\@startsection{subsection}{2}{\\z@}{-8pt
+  \\@plus -2pt \\@minus -2pt}{3pt \\@plus 1pt}{\\normalfont\\fontsize{12}{14.5}\\selectfont\\bfseries}}\n\\makeatother\n"
 ---
 
 ```{r setup, include=FALSE}
@@ -104,9 +104,9 @@ sisip_sebelum <- function(teks, penanda, sisipan) {
 knitr::knit_hooks$set(chunk = function(x, options) {
   if (!is.null(options$sumber_fig) && knitr::is_latex_output()) {
     s_txt <- paste0(
-      "\n\\par\\vspace{2pt}\\noindent{\\fontsize{9}{11}\\selectfont\\textit{Sumber: ",
+      "\n\\par\\vspace{2pt}{\\raggedright\\noindent\\fontsize{9}{11}\\selectfont\\def\\UrlFont{\\upshape\\ttfamily}\\textit{Sumber:} ",
       options$sumber_fig,
-      "}\\par}\n"
+      "\\par}\n"
     )
     x <- sisip_sebelum(x, "\\end{figure}", s_txt)
   }
@@ -130,9 +130,9 @@ rapikan_tabel <- function(tbl, lebar_kolom = NULL, font_size = NULL,
   if (!is.null(sumber)) {
     txt <- as.character(hasil)
     cat_sumber <- paste0(
-      "\n\\par\\vspace{3pt}\\noindent{\\fontsize{9}{11}\\selectfont\\textit{Sumber: ",
+      "\n\\par\\vspace{3pt}{\\raggedright\\noindent\\fontsize{9}{11}\\selectfont\\def\\UrlFont{\\upshape\\ttfamily}\\textit{Sumber:} ",
       sumber,
-      "}\\par}\n"
+      "\\par}\n"
     )
     txt[1] <- sisip_sebelum(txt[1], "\\end{table}", cat_sumber)
     attributes(txt) <- attributes(hasil)
@@ -194,6 +194,8 @@ if (!file.exists("logoITSB.png")) {
 
 Laporan ini menerapkan tiga metode inti Operasi Riset pada studi kasus logistik dan validasi data terbuka (seluruh kode sumber, dataset, dan hasil tersedia pada repositori publik \url{https://github.com/YanDraa/RisOps}). Metode tersebut mencakup Teori Antrean ($M/M/1$ dan $M/M/2$), *Shortest Path* (Algoritma Dijkstra), serta *Maximum Flow* (Algoritma Edmonds-Karp). Pada dataset dasar, penambahan fasilitas kedua memangkas waktu tunggu 95,24% dari 16,00 menjadi 0,7619 menit. Rute terpendek optimal menempuh 13 km melalui empat segmen, sedangkan aliran maksimum mencapai 18 unit/hari dengan hambatan awal pada dua ruas keluar gudang. Pada validasi data sekunder *Lawson Binus Syahdan*, model kasir terisolasi memprediksi tunggu 0,6603 menit, jauh di bawah rata-rata empiris 11,5486 menit karena beban *Meals/Coffee Corner* menekan kapasitas efektif. Pada jaringan OpenStreetMap Bekasi, uji algoritmis jaringan jalan perkotaan menghasilkan rute terpendek 3,1655 km (+14,55% saat satu segmen ditutup), sedangkan aliran maksimum terkunci pada 250 kendaraan/jam oleh ruas akses *living_street* Stasiun Bekasi. Validasi antrean *Lawson* dan jaringan jalan perkotaan OpenStreetMap Bekasi tersebut menguji entitas non-logistik terpisah—bukan operasi logistik, armada kargo, maupun gudang primer—tanpa data tarif dan sinyal lalu lintas. Rentang sensitivitas mencatat kenaikan jarak hingga +81,30% bila koridor ditutup penuh dan kondisi *overload* 130--173% pada satu petugas saat beban naik +50--100%. Setelah koreksi dua arah dan variasi hambatan samping, kapasitas Bekasi berkisar 150--250 kendaraan/jam ke titik akhir Stasiun Bekasi, 425--800 kendaraan/jam di gerbang asal, dan 840--1.400 kendaraan/jam pada koridor kolektor *multi-sink*.
 
+\clearpage
+
 # BAB I. Pendahuluan dan Identifikasi Masalah
 
 ## A. Latar Belakang
@@ -240,6 +242,8 @@ Laporan tersusun atas enam bab, daftar pustaka, dan dua lampiran sebagai berikut
 - **BAB V** memaparkan penelusuran manual Edmonds-Karp pada dataset dasar, jaringan kapasitas OSM Bekasi, serta uji sensitivitas dua arah dan *multi-sink*.
 - **BAB VI** menarik kesimpulan yang dipetakan ke rumusan masalah dan tujuan, menyusun rekomendasi berbasis *trade-off*, serta menjawab lima pertanyaan reflektif.
 - **Daftar Pustaka dan Lampiran A--B** memuat rujukan ilmiah lengkap, cuplikan 10 baris data sekunder, kode Python lengkap beserta impor, dan Deklarasi Penggunaan AI.
+
+\clearpage
 
 # BAB II. Landasan Teori Operasi Riset
 
@@ -344,6 +348,8 @@ rapikan_tabel(
   sumber = "Parameter asumsi penulis mengacu pada kerangka MKJI (1997), PKJI (2023), dan skema kategori OpenStreetMap (\\path{03_validasi_max_flow.ipynb})."
 )
 ```
+
+\clearpage
 
 # BAB III. Penyelesaian Studi Kasus 1: Teori Antrean
 
@@ -867,6 +873,8 @@ if (file.exists(path_wi_png)) {
 
 Perbandingan Tabel 8, Tabel 9, dan Tabel 10 membedakan implikasi operasional tiga arsitektur tersebut. Pada Tabel 8 (Gambar 3), kasir *Payment* terisolasi tetap stabil hingga lonjakan +100%. Namun, pada kapasitas gabungan paralel penuh (Tabel 9), satu petugas langsung mengalami *overload* saat jam puncak aktual (109,44%), skenario +50% (130,00%), maupun +100% (173,33%). Penambahan unit paralel kedua menjaga waktu tunggu di 1,9216 menit (+50%) dan 7,9264 menit (+100%). Namun, utilisasinya pada 39,59 pel/jam sudah menyentuh 86,67% (melampaui ambang 80% pada BAB III.A) serta menuntut penggandaan penuh perangkat kasir dan konter makanan. Lebih jauh, bila jam puncak aktual 25,00 pel/jam melonjak +100% ke 50,00 pel/jam, dua unit paralel pun akan *overload* pada 109,44% karena melampaui kapasitas total 45,69 pel/jam. Sebaliknya, pemisahan peran berseri tanpa penambahan petugas di konter makanan (Tabel 10) membuat stasiun *Meals+Coffee* jenuh hingga 99,26%, dengan total waktu tunggu asimtotik mencapai 219,87 menit pada skenario +100%. Oleh sebab itu, pemisahan loket kasir wajib disertai penambahan petugas di *Meals+Coffee* agar kemacetan tidak sekadar berpindah stasiun.
 
+\clearpage
+
 # BAB IV. Penyelesaian Studi Kasus 2: *Shortest Path*
 
 ## A. Dataset Dasar PDF (Bagian C.2: Algoritma Dijkstra)
@@ -1178,6 +1186,8 @@ Pada pembobotan waktu tempuh bebas sinyal (Tabel 17), jumlah waktu di seluruh de
 **Contoh Verifikasi Manual Relaksasi Lokal Algoritma Dijkstra (Bagian I.4):**
 Penelusuran ujung hilir memeriksa persimpangan `5513077099` ketika jarak kumulatif skrip mencapai $d(5513077099) = 2{,}1911\text{ km}$. Dari \path{jarak_rute.csv}, simpul ini memiliki empat ruas keluar: ke `8776455177` (sudah dikunjungi pada 2,1453 km, dilewati), ke `12237134280` (2,2981 km), ke `5513077089` (2,4021 km), dan ke `3239636894` (2,2047 km; jarak segmen +0,0136 km). Kandidat terkecil `3239636894` pada jarak 2,2047 km lalu diteruskan melewati simpul `3239636875`, `13597074889`, `5513077118`, dan `5521643584` ke tujuan `3469731315`. Lima ruas hilir itu menyumbang tambahan 0,9608 km ($0{,}3944 + 0{,}0210 + 0{,}0530 + 0{,}2685 + 0{,}2239$), menghasilkan $2{,}2047 + 0{,}9608 = \mathbf{3{,}1655\text{ km}}$ yang sama persis dengan Tabel 14.
 
+\clearpage
+
 # BAB V. Penyelesaian Studi Kasus 3: *Maximum Flow*
 
 ## A. Dataset Dasar PDF (Bagian C.3: Algoritma Edmonds-Karp)
@@ -1484,6 +1494,8 @@ if (file.exists(path_peta_mf_cabang)) {
 }
 ```
 
+\clearpage
+
 # BAB VI. Kesimpulan, Rekomendasi, dan Pertanyaan Reflektif
 
 ## A. Kesimpulan dan Rekomendasi Operasional (Pemetaan Rumusan Masalah & Tujuan)
@@ -1494,7 +1506,7 @@ Seluruh kesimpulan berikut disusun secara berkorespondensi terhadap **Rumusan Ma
 
    *Rekomendasi & Trade-off Operasional:* Terapkan skema **dua fasilitas paralel (M/M/2)** khusus pada jam puncak. Pada kasus dasar ($P_0 = 42{,}86\%$), petugas kedua dapat membantu tugas administrasi saat lengang. Untuk sistem ritel multi-stasiun seperti *Lawson*, pemisahan loket kasir wajib disertai penambahan petugas di *Meals+Coffee*. Karena jendela 17.00--17.59 terpotong di pelanggan ke-100 pukul 17.00.02 (jam sepi sah hanya 16.00--16.59), penjadwalan sif serta kelayakan ekonomi masih menunggu ketersediaan observasi primer bertanggal, jumlah staf aktif, serta tarif biaya *server* dibandingkan biaya tunggu.
 
-2. **Menjawab Rumusan Masalah 2 & Tujuan 1, 3, 5 — *Shortest Path* / Dijkstra (BAB IV):** Pada dataset dasar (`A` ke `F`), jalur optimal ialah $A \rightarrow C \rightarrow B \rightarrow E \rightarrow F$ sepanjang **13 km** melalui empat segmen, lebih ringkas daripada opsi 14 km maupun 15 km. Pada *snapshot* statis beku OSM Bekasi (5.914 simpul, 15.083 ruas berarah), rute dasar menempuh **3,1655 km** dalam 35 simpul (2.418 iterasi). Hasil itu identik dengan relaksasi manual pada simpul `5513077099` ($2{,}2047 + 0{,}9608 = 3{,}1655$ km). Penutupan satu segmen `Jl. Kyai Haji Muchtar Tabrani` (455,8 m) menaikkan jarak 14,55% ke 3,6259 km (2.693 iterasi), sedangkan penutupan penuh koridor menaikkan jarak 81,30% ke 5,7391 km lewat `Jl. Marinir Raya`--`Jl. Bhakti Jaya Raya`--`Jl. Raya Rawa Bugel` (Tabel 18). Akses ke tujuan terputus total bila `Jalan Pintu Air` dan `Jalan Pintu Air Raya` ditutup bersamaan. Selain itu, perlambatan kolektor selektif maupun proporsional langsung menggeser rute tercepat ke jalur `Jl. Sawah Inda`--`Jalan Pintu Air Raya` dalam waktu tempuh 11,47--12,78 menit.
+2. **Menjawab Rumusan Masalah 2 & Tujuan 1, 3, 5 — *Shortest Path* / Dijkstra (BAB IV):** Pada dataset dasar (`A` ke `F`), jalur optimal ialah $A \rightarrow C \rightarrow B \rightarrow E \rightarrow F$ sepanjang **13 km** melalui empat segmen, lebih ringkas daripada opsi 14 km maupun 15 km. Pada *snapshot* statis beku OSM Bekasi (5.914 simpul, 15.083 ruas berarah), rute dasar menempuh **3,1655 km** dalam 35 simpul (2.418 iterasi). Hasil itu identik dengan relaksasi manual dari simpul `5513077099` ($2{,}1911$ km) melalui kandidat terkecil `3239636894` ($2{,}2047 + 0{,}9608 = 3{,}1655$ km). Penutupan satu segmen `Jl. Kyai Haji Muchtar Tabrani` (455,8 m) menaikkan jarak 14,55% ke 3,6259 km (2.693 iterasi), sedangkan penutupan penuh koridor menaikkan jarak 81,30% ke 5,7391 km lewat `Jl. Marinir Raya`--`Jl. Bhakti Jaya Raya`--`Jl. Raya Rawa Bugel` (Tabel 18). Akses ke tujuan terputus total bila `Jalan Pintu Air` dan `Jalan Pintu Air Raya` ditutup bersamaan. Selain itu, perlambatan kolektor selektif maupun proporsional langsung menggeser rute tercepat ke jalur `Jl. Sawah Inda`--`Jalan Pintu Air Raya` dalam waktu tempuh 11,47--12,78 menit.
 
    *Rekomendasi & Trade-off Operasional:* Gunakan rute 4 segmen (13 km) pada kasus dasar karena jumlah persimpangannya lebih sedikit daripada opsi lima segmen yang berjarak sama. Pada kasus Bekasi, rute pengalihan +14,55% hanya sah bagi gangguan segmen tengah karena masih melewati 60% panjang koridor awal. Untuk penutupan total koridor, protokol darurat perlu memakai jalur 5,7391 km dan berhenti sebelum segmen publik `living_street` Stasiun Bekasi. Validasi lintasan jalan perkotaan di lapangan tetap perlu memperhatikan aturan akses kendaraan/kelas jalan, perlintasan rel, dan fase APILL, sedangkan evaluasi efisiensi waktu tempuh maupun konsumsi BBM perjalanan masih bersifat indikatif.
 
@@ -1523,6 +1535,8 @@ Seluruh kesimpulan berikut disusun secara berkorespondensi terhadap **Rumusan Ma
 5. **Bagaimana ketiga metode Operasi Riset tersebut dapat diintegrasikan untuk meningkatkan efisiensi operasional perusahaan?**
 
    Secara konseptual pada satu sistem logistik terpadu, **Teori Antrean** menjaga kecukupan fasilitas bongkar muat, ***Maximum Flow*** mengidentifikasi *minimum cut* kapasitas jalur distribusi, dan ***Shortest Path*** mengarahkan armada lewat rute terpendek berkapasitas longgar. Keterpaduan tersebut berlaku secara konseptual pada studi kasus dasar (Bagian C). Sebaliknya, tiga bukti validasi mandiri pada laporan ini berdiri pada entitas terpisah (*Lawson* Jakarta Barat vs jaringan OSM Bekasi), sehingga penerapan terpadu di lapangan tetap memerlukan survei primer pada satu jaringan perusahaan yang sama.
+
+\clearpage
 
 # Daftar Pustaka
 
@@ -1557,6 +1571,8 @@ Seluruh kesimpulan berikut disusun secara berkorespondensi terhadap **Rumusan Ma
 29. Wickham, H., Hester, J., & Bryan, J. (2024). *readr: Read rectangular text data* (R package version 2.1.5). CRAN. \url{https://doi.org/10.32614/CRAN.package.readr}
 30. Xie, Y. (2025). *knitr: A general-purpose package for dynamic report generation in R* (R package version 1.50). \url{https://yihui.org/knitr/}
 31. Zhu, H. (2024). *kableExtra: Construct complex table with kable and pipe syntax* (R package version 1.4.0). CRAN. \url{https://doi.org/10.32614/CRAN.package.kableExtra}
+
+\clearpage
 
 # Lampiran
 
@@ -2104,6 +2120,8 @@ for nm, kw in sken:
     ]
     print(nm, vals)
 ```
+
+\clearpage
 
 ## B. Formulir Deklarasi Penggunaan AI (Bagian L)
 
