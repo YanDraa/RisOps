@@ -8,7 +8,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Google%20Colab-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/)
 [![R Markdown](https://img.shields.io/badge/R%20Markdown-PDF%20Report-276DC3?style=for-the-badge&logo=r&logoColor=white)](laporan_operasi_riset.Rmd)
-[![Laporan PDF](https://img.shields.io/badge/Laporan-PDF%20(50%20halaman)-D32F2F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](laporan_operasi_riset.pdf)
+[![Laporan PDF](https://img.shields.io/badge/Laporan-PDF%20(48%20halaman)-D32F2F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](laporan_operasi_riset.pdf)
 [![OpenStreetMap](https://img.shields.io/badge/Data-OpenStreetMap-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white)](https://www.openstreetmap.org/)
 
 <br/>
@@ -125,7 +125,7 @@ Klik judul untuk membuka atau menutup gambar. Peta BAB IV dan V memakai *basemap
 <summary><b>Klik untuk melihat pohon direktori</b></summary>
 
 ```text
-RisOp/
+RisOps/
 ├── data/
 │   ├── 01_dataset_pdf/                     # Dataset dasar dari soal PDF
 │   │   ├── bab3_antrean/parameter_antrean_pdf.csv
@@ -160,7 +160,7 @@ RisOp/
 ├── laporan_operasi_riset.Rmd               # Sumber laporan akhir (R Markdown)
 ├── laporan_operasi_riset.pdf               # Hasil kompilasi laporan akhir (PDF)
 ├── logoITSB.png                            # Logo institusi untuk halaman sampul
-├── .gitignore                              # Aturan pengecualian berkas sementara & foto mentah TimePhoto_*.jpg
+├── .gitignore                              # Aturan pengecualian berkas sementara, panduan internal, & foto mentah TimePhoto_*.jpg
 └── README.md                               # Dokumentasi repositori (berkas ini)
 ```
 
@@ -195,7 +195,7 @@ Jalankan notebook berurutan:
    install.packages(c("knitr", "readr", "kableExtra", "readxl", "rmarkdown", "tinytex"))
    tinytex::install_tinytex()   # bila belum ada distribusi LaTeX
    ```
-3. Klik **Knit to PDF** (output: `pdf_document`, A4, margin 2,5 cm, huruf 11 pt, tanpa pemenggalan kata otomatis).
+3. Klik **Knit to PDF** (output: `pdf_document`, A4, margin 2,5 cm, teks 11 pt, judul BAB 14 pt, subbab 12 pt, halaman baru per BAB, tanpa pemenggalan kata otomatis).
 
 Laporan membaca langsung CSV dan PNG dari `data/` dan `output/`, jadi seluruh angka di tabel mengikuti berkas keluaran notebook. Logo `logoITSB.png` diunduh otomatis bila belum ada; jika gagal, kompilasi tetap berjalan.
 
@@ -237,7 +237,7 @@ Keterbatasan berikut dicatat terbuka di laporan agar klaim tetap sebanding denga
 ## 📚 Integritas Akademik & Sumber Data
 
 - **Repositori resmi:** [`https://github.com/YanDraa/RisOps`](https://github.com/YanDraa/RisOps)
-- **Data antrean Lawson Binus Syahdan:** *Operation Scheduling with Customer Traffic Analysis to Improve Service Efficiency at Lawson Binus Syahdan* — [Zenodo 18159579](https://zenodo.org/records/18159579) (lisensi `CC-BY-4.0`). Hanya sheet `Field Observation Data` yang dipakai; hasil simulasi Arena dan uji-t bawaan Excel tidak digunakan, semuanya dihitung ulang. Identitas anggota kelompok pembuat dataset pada sheet `Group Members` **tidak** disalin ke repositori ini demi privasi.
+- **Data antrean Lawson Binus Syahdan:** *Operation Scheduling with Customer Traffic Analysis to Improve Service Efficiency at Lawson Binus Syahdan* — [Zenodo 18159579](https://zenodo.org/records/18159579) ([DOI: 10.5281/zenodo.18159579](https://doi.org/10.5281/zenodo.18159579), lisensi `CC-BY-4.0`). Hanya sheet `Field Observation Data` yang dipakai; hasil simulasi Arena dan uji-t bawaan Excel tidak digunakan, semuanya dihitung ulang. Identitas anggota kelompok pembuat dataset pada sheet `Group Members` **tidak** disalin ke repositori ini demi privasi.
 - **Data jaringan jalan Kota Bekasi:** kontributor [OpenStreetMap](https://www.openstreetmap.org) (lisensi ODbL), diekstrak dengan pustaka `osmnx` dan dirender dengan *basemap* `Esri.WorldTopoMap`. `CartoDB.Positron` kini mewajibkan *API key*, dan `tile.openstreetmap.org` memblokir *User-Agent* bawaan `contextily` (`403`), sehingga dipilih `Esri.WorldTopoMap`.
 - **Berkas mentah tidak diubah:** CSV/XLSX sumber memakai desimal titik `.`; format desimal koma dan pemisah ribuan titik hanya diterapkan pada tampilan laporan.
 - **Deklarasi penggunaan AI:** Alat bantu AI yang dipakai (Google Antigravity IDE, Gemini, dan Claude) untuk pencarian kandidat data, pemahaman konsep, *debugging*, perapian tata letak, dan pemeriksaan bahasa. Seleksi dataset, asumsi kapasitas, perhitungan manual, dan kesimpulan dikerjakan sendiri. Formulir lengkap ada di Lampiran B laporan, sesuai Permendikbudristek No. 39 Tahun 2021.
